@@ -35,10 +35,10 @@ func _attack(delta: float) -> void:
 	_cooldown -= delta
 	if _cooldown > 0.0 or projectile_scene == null:
 		return
-	# Only shoot once roughly facing the player.
-	var to_player := player.global_position - global_position
-	to_player.y = 0.0
-	if -global_basis.z.dot(to_player.normalized()) < 0.9:
+	# Only shoot once roughly facing the target.
+	var to_target := target.global_position - global_position
+	to_target.y = 0.0
+	if -global_basis.z.dot(to_target.normalized()) < 0.9:
 		return
 	_cooldown = fire_interval
 	_fire()
@@ -60,7 +60,7 @@ func _fire() -> void:
 
 
 func _aim_point() -> Vector3:
-	return player.global_position + Vector3.UP * aim_height
+	return target.global_position + Vector3.UP * aim_height
 
 
 func _reset_attack() -> void:

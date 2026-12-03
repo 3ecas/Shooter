@@ -38,19 +38,19 @@ func _is_busy() -> bool:
 
 
 func _deal_hit() -> void:
-	if player == null or health.is_dead:
+	if target == null or health.is_dead:
 		return
-	var to_player := player.global_position - global_position
-	to_player.y = 0.0
-	if to_player.length() > hit_range:
+	var to_target := target.global_position - global_position
+	to_target.y = 0.0
+	if to_target.length() > hit_range:
 		return
-	if -global_basis.z.dot(to_player.normalized()) < hit_arc_dot:
+	if -global_basis.z.dot(to_target.normalized()) < hit_arc_dot:
 		return
-	var player_health := player.get_node_or_null("Health") as Health
-	if player_health:
-		player_health.take_damage(damage)
-	if player.has_method(&"stun"):
-		player.call("stun", stun_duration, to_player.normalized() * knockback + Vector3.UP * 2.0)
+	var target_health := target.get_node_or_null("Health") as Health
+	if target_health:
+		target_health.take_damage(damage)
+	if target.has_method(&"stun"):
+		target.call("stun", stun_duration, to_target.normalized() * knockback + Vector3.UP * 2.0)
 
 
 func _reset_attack() -> void:

@@ -1,6 +1,7 @@
 class_name Enemy
 extends CharacterBody3D
-## Shared enemy behaviour: notice the player, path to them over the navmesh
+## Shared enemy behaviour: pick the nearest fighter of target_group (the
+## player by default; the other team for bots), path to them over the navmesh
 ## (NavigationAgent3D), face them, and hand over to the subclass's attack
 ## when in position. Takes damage via the child Health node, flashes, breaks
 ## and respawns at its start point. Nodes and signal wiring live in the prefab.
@@ -8,6 +9,10 @@ extends CharacterBody3D
 enum State { IDLE, CHASE, ATTACK }
 
 @export_group("Senses")
+## Group of the fighters this enemy hunts ("player", "team_blue", "team_pink").
+@export var target_group: StringName = &"player"
+## Seconds between picking the best target (nearest, preferring ones in sight).
+@export var retarget_interval: float = 0.5
 ## Starts hunting the player inside this distance (no line of sight needed).
 @export var detect_range: float = 30.0
 ## Gives up the hunt past this distance.
@@ -36,10 +41,12 @@ enum State { IDLE, CHASE, ATTACK }
 @onready var respawn_timer: Timer = $RespawnTimer
 
 var state: State = State.IDLE
-var player: Node3D
+## Who this enemy is currently after (null when nobody is around).
+var target: Node3D
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _repath_left: float = 0.0
+var _retarget_left: float = 0.0
 var _spawn_transform: Transform3D
 
 
@@ -53,9 +60,8 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 
-	if player == null or not is_instance_valid(player):
-		player = get_tree().get_first_node_in_group("player") as Node3D
-	var dist := INF if player == null else global_position.distance_to(player.global_position)
+	_update_target(delta)
+	var dist := INF if target == null else global_position.distance_to(target.global_position)
 	_update_state(dist)
 
 	var move_dir := Vector3.ZERO
@@ -64,15 +70,15 @@ func _physics_process(delta: float) -> void:
 			move_dir = _chase_direction(delta)
 			if move_dir != Vector3.ZERO:
 				_face(move_dir, delta)
-		State.ATTACK:
-			_face(player.global_position - global_position, delta)
+		State.ATTACK when target != null:
+			_face(target.global_position - global_position, delta)
 			_attack(delta)
 			move_dir = _attack_move_direction(delta)
 
-	var target := move_dir * move_speed
+	var wanted := move_dir * move_speed
 	var t := clampf(acceleration * delta, 0.0, 1.0)
-	velocity.x = lerpf(velocity.x, target.x, t)
-	velocity.z = lerpf(velocity.z, target.z, t)
+	velocity.x = lerpf(velocity.x, wanted.x, t)
+	velocity.z = lerpf(velocity.z, wanted.z, t)
 	move_and_slide()
 
 
@@ -91,11 +97,45 @@ func _update_state(dist: float) -> void:
 				state = State.CHASE
 
 
+func _update_target(delta: float) -> void:
+	_retarget_left -= delta
+	if _retarget_left > 0.0 and is_valid_target(target):
+		return
+	_retarget_left = retarget_interval
+	var eye := global_position + Vector3.UP * 0.9
+	var best: Node3D = null
+	var best_score := INF
+	for node in get_tree().get_nodes_in_group(target_group):
+		var candidate := node as Node3D
+		if candidate == self or not is_valid_target(candidate):
+			continue
+		var score := global_position.distance_to(candidate.global_position)
+		if score > lose_range:
+			continue
+		if not has_line_of_sight(eye, candidate.global_position + Vector3.UP * 0.5):
+			score *= 1.6
+		if candidate == target:
+			score *= 0.8 # stick with the current target unless another is clearly better
+		if score < best_score:
+			best_score = score
+			best = candidate
+	target = best
+
+
+## Alive, in the level and not waiting to respawn.
+static func is_valid_target(node: Node3D) -> bool:
+	if node == null or not is_instance_valid(node) or not node.is_inside_tree() \
+			or not node.is_visible_in_tree():
+		return false
+	var h := node.get_node_or_null("Health") as Health
+	return h == null or not h.is_dead
+
+
 func _chase_direction(delta: float) -> Vector3:
 	_repath_left -= delta
 	if _repath_left <= 0.0:
 		_repath_left = repath_interval
-		nav_agent.target_position = player.global_position
+		nav_agent.target_position = _chase_goal()
 	if nav_agent.is_navigation_finished():
 		return Vector3.ZERO
 	var dir := nav_agent.get_next_path_position() - global_position
@@ -118,6 +158,11 @@ func has_line_of_sight(from: Vector3, point: Vector3) -> bool:
 
 
 # --- Overridden by ranged_enemy.gd / melee_enemy.gd ---------------------------
+
+## Where to path to while chasing (default: straight to the target).
+func _chase_goal() -> Vector3:
+	return target.global_position
+
 
 func _in_attack_position(dist: float) -> bool:
 	return dist <= attack_range
@@ -178,6 +223,7 @@ func respawn() -> void:
 	global_transform = _spawn_transform
 	velocity = Vector3.ZERO
 	state = State.IDLE
+	target = null
 	health.reset()
 	_reset_attack()
 	_set_active(true)

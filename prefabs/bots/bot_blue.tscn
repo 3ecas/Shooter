@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/bots/bot_pink.tscn" id="1_base"]
+[ext_resource type="Material" path="res://materials/player.tres" id="2_mat"]
+[ext_resource type="Material" path="res://materials/player_legs.tres" id="3_legs"]
+[ext_resource type="PackedScene" path="res://prefabs/weapons/projectile.tscn" id="4_proj"]
+
+[node name="BotBlue" instance=ExtResource("1_base")]
+collision_layer = 2
+team = &"team_blue"
+target_group = &"team_pink"
+
+[node name="Body" parent="Rig" index="0"]
+surface_material_override/0 = ExtResource("2_mat")
+
+[node name="Leg" parent="Rig/LeftLeg" index="0"]
+surface_material_override/0 = ExtResource("3_legs")
+
+[node name="Leg" parent="Rig/RightLeg" index="0"]
+surface_material_override/0 = ExtResource("3_legs")
+
+[node name="InkHands" parent="Head" index="0"]
+projectile_scene = ExtResource("4_proj")
+ink_color = Color(0.1, 0.55, 1, 1)
+cuff_material = ExtResource("2_mat")

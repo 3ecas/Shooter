@@ -32,8 +32,8 @@ var _blink_time: float = 0.0
 
 func _ready() -> void:
 	GameEvents.weapon_heat_changed.connect(_on_weapon_heat_changed)
-	GameEvents.duel_score_changed.connect(_on_duel_score_changed)
-	GameEvents.duel_finished.connect(_on_duel_finished)
+	GameEvents.score_changed.connect(_on_score_changed)
+	GameEvents.match_finished.connect(_on_match_finished)
 	GameEvents.player_health_changed.connect(_on_player_health_changed)
 	GameEvents.player_damaged.connect(_on_player_damaged)
 	GameEvents.player_stunned.connect(func(_d): stun_label.visible = true)
@@ -88,12 +88,13 @@ func _on_player_damaged() -> void:
 	_flash_tween.tween_property(damage_flash, "modulate:a", 0.0, damage_flash_time)
 
 
-func _on_duel_score_changed(player_score: int, rival_score: int, rounds_to_win: int) -> void:
-	score_label.text = "YOU %d  –  %d RIVAL" % [player_score, rival_score]
-	rounds_label.text = "First to %d" % rounds_to_win
+func _on_score_changed(blue_score: int, pink_score: int, blue_name: String,
+		pink_name: String, goal_text: String) -> void:
+	score_label.text = "%s %d  –  %d %s" % [blue_name, blue_score, pink_score, pink_name]
+	rounds_label.text = goal_text
 
 
-func _on_duel_finished(player_won: bool) -> void:
+func _on_match_finished(player_won: bool) -> void:
 	result_label.text = "YOU WIN" if player_won else "YOU LOSE"
 	result_label.add_theme_color_override(&"font_color",
 		Color(0.3, 0.75, 1.0) if player_won else Color(1.0, 0.3, 0.45))

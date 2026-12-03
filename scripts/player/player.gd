@@ -5,6 +5,9 @@ extends CharacterBody3D
 ## LocomotionAnimator (legs/arm swing) are set up in
 ## prefabs/player/player.tscn (the Health signals are wired there too).
 
+## Team group the player joins (bots of the other team hunt it).
+@export var team: StringName = &"team_blue"
+
 @export_group("Movement")
 @export var move_speed: float = 7.0
 @export var acceleration: float = 12.0
@@ -43,6 +46,7 @@ var _air_momentum: bool = false
 
 func _ready() -> void:
 	_spawn_transform = global_transform
+	add_to_group(team)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_emit_health.call_deferred()
 
@@ -124,6 +128,7 @@ func _on_health_damaged(_amount: float, _current: float) -> void:
 
 func _on_health_died() -> void:
 	GameEvents.player_died.emit()
+	GameEvents.fighter_died.emit(team)
 	respawn()
 
 

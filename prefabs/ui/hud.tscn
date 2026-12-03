@@ -116,7 +116,7 @@ offset_right = 200.0
 offset_bottom = 44.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 28
-text = "YOU 0  –  0 RIVAL"
+text = "0  –  0"
 horizontal_alignment = 1
 
 [node name="RoundsLabel" type="Label" parent="."]

@@ -13,9 +13,19 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 
 ## The game
 
-A 1v1 duel against an AI rival. You start on the blue pad at one end of the
-map, the rival on the pink pad at the other. Every kill wins a round and
-sends both of you back to your pads; first to 5 wins, then the match restarts.
+**5v5 team deathmatch** (main scene `arena_5v5.tscn`): you and 4 blue bots
+against 5 pink bots on a 100 × 200 m arena. Each base opens onto three lanes:
+a lit tunnel, a narrow centre doorway (choke point) and an open field; they
+all lead into the big open midfield around the central tower. Every death
+scores for the other team, fighters respawn at their base (bots after 3 s),
+first team to 30 kills wins and the match restarts.
+
+The old 1v1 duel against one rival is still in `map_zone.tscn`.
+
+**Raft test** (`boat waves.tscn`, open it and press F6): the player on a small
+raft floating on an ocean. The sea is calm for 3 s, then builds to rough
+waves; the top-right panel shows time on the raft, best time and falls
+(falling in puts you back on the raft).
 
 ## Controls
 
@@ -32,6 +42,9 @@ sends both of you back to your pads; first to 5 wins, then the match restarts.
 
 ```
 scenes/levels/      Playable levels, built only from prefab instances
+  arena_5v5.tscn      Main map: 5v5 arena (floors, high boundary, lanes with tunnel /
+                      choke door / open field, midfield, BlueTeam + PinkTeam with
+                      spawn pads, Routes (one lane point per team per lane), TeamMatch)
   map_zone.tscn       Main map: floor, boundary, buildings, obstacles, targets,
                       nav region, Duel (spawn pads, player, rival, duel manager),
                       HUD, pause menu
@@ -46,16 +59,23 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
                           "Sway" node is left for the player's run/jump arm swing
   weapons/projectile.tscn       Player ink blob, blue (hits world + enemies)
   weapons/enemy_projectile.tscn Enemy ink blob, pink (hits world + player)
-  enemies/rival.tscn    1v1 opponent: player-shaped body + ink hands (pink ink),
-                        same locomotion animations; in group "rival"
+  bots/bot_pink.tscn    AI fighter: player-shaped body + ink hands (pink ink), team_pink
+  bots/bot_blue.tscn    Inherits bot_pink: blue look, blue ink, team_blue, layer 2
   characters/locomotion_library.tres  idle / run / jump / fall / land animations,
                         shared by the player and the rival
-  game/duel_manager.tscn  Keeps the duel score and resets rounds
+  game/duel_manager.tscn  Keeps the duel score and resets rounds (1v1 map)
+  game/team_match.tscn    Team deathmatch score, win at 30 kills, restart
+  game/route_point.tscn   Lane marker; bots pick one of their team's at spawn
+  game/raft_test.tscn     Raft test panel: sea state, time on raft, falls, reset
+  environment/ocean.tscn  Wave surface (shader) with calm -> rough sea state
+  environment/raft.tscn   3 x 2 m floating raft (RigidBody + 4 corner float points)
   enemies/ranged_enemy.tscn  (not in the duel map) Hunts you over the navmesh, shoots when it has a clear line
   enemies/melee_enemy.tscn   (not in the duel map) Hunts you, swings a sword (AnimationPlayer "swing") that
                              damages, knocks back and stuns
   environment/          floor, boundary_wall, building_small/large/tall,
                         building_tower (30 m) / building_skyscraper (42 m),
+                        block_long / block_short (lane walls), tunnel (lit, 6 m wide),
+                        boundary_wall_high (12 m),
                         wall_low, crate, pillar, lighting (sky + sun),
                         target (shootable, has Health, respawns),
                         nav_region (enemy navmesh, baked at start),
@@ -72,13 +92,18 @@ scripts/            Behaviour only, one script per prefab that needs logic
   components/health.gd  Reusable Health node: take_damage(), damaged/died signals
   components/locomotion_animator.gd  Picks idle/run/jump/fall/land from the parent body's movement
   game/duel_manager.gd  Round scoring, resets both fighters, win/lose, restart
+  game/team_match.gd    Team kill score from GameEvents.fighter_died, win/lose, restart
+  game/raft_test.gd     Raft test timer, fall detection and reset
+  environment/ocean.gd  Wave height function (same as the shader), calm/rough ramp
+  environment/buoyancy.gd  Floats a RigidBody on the Ocean from its FloatPoints
   player/player.gd      Movement, mouse look, jump, fire, stun, respawn; keeps swing momentum in the air
   player/grapple.gd     Web grapple: aim check, tap = swing on a rope, hold = pull, release fling
   weapons/ink_hands.gd  Throw rate, alternating hands, heat per throw, cooldown, overheat lockout
   weapons/ink_hand.gd   Plays the throw, reports the release point
   weapons/projectile.gd Ink blob: damage, ink colour, splash + stain on impact
   enemies/enemy.gd      Base enemy: idle -> chase (NavigationAgent3D) -> attack, hit flash, respawn
-  enemies/rival.gd      Duel AI: hunts, strafes, keeps range, hops, throws in bursts
+  enemies/bot.gd        Team AI: joins its team, heads out through a random lane, hunts the
+                        nearest enemy, strafes, keeps range, hops, throws in bursts
                         (aim error, leading, heat limits are all tunable)
   enemies/ranged_enemy.gd  Line-of-sight check, aim spread, fire interval
   enemies/melee_enemy.gd   Sword swing, hit arc, damage, stun, knockback
@@ -91,6 +116,8 @@ scripts/            Behaviour only, one script per prefab that needs logic
   ui/pause_menu.gd      Pause/unpause, settings panel, quit
 materials/          Shared material resources
   web.tres              White unshaded web line
+  ocean.tres / shaders/ocean.gdshader  Moving waves, foam on crests
+  raft.tres             Wood colour for the raft
   shaders/ink_blob.gdshader  Wobbling glossy liquid; colour is a per-instance uniform
 textures/ink/       White ink-splat alpha textures, tinted per projectile
 ```
@@ -103,9 +130,11 @@ textures/ink/       White ink-splat alpha textures, tinted per projectile
   speed, throw rate, jump height etc. in the Inspector.
 - Environment prefabs have their origin at the **bottom centre**, so placing
   one at `y = 0` sits it on the floor (the floor's origin is its top surface).
-- Physics layers: `1 world`, `2 player`, `3 projectiles`, `4 enemies`. Player
-  bullets hit world + enemies, enemy bullets hit world + player, so nobody
-  shoots themselves or their own side.
+- Physics layers: `1 world`, `2 player / blue team`, `3 projectiles`,
+  `4 enemies / pink team`. Blue ink hits world + layer 4, pink ink hits
+  world + layer 2, so there is no friendly fire.
+- Teams are the groups `team_blue` / `team_pink` (set by the `team` export on
+  the player and bots). Enemies hunt the nearest node of their `target_group`.
 - Enemies path over the navmesh baked from nodes in the `navmesh_source`
   group (Floor, Boundary, Buildings, Obstacles, Targets in the map). Put new static
   geometry under one of those so enemies walk around it.

@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/building.tres" id="1_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = ExtResource("1_mat")
+size = Vector3(2, 4, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(2, 4, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_roof"]
+material = ExtResource("1_mat")
+size = Vector3(10, 2, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof"]
+size = Vector3(10, 2, 30)
+
+[node name="Tunnel" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="LeftWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 0)
+mesh = SubResource("BoxMesh_side")
+
+[node name="LeftWallShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 0)
+shape = SubResource("BoxShape3D_side")
+
+[node name="RightWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
+mesh = SubResource("BoxMesh_side")
+
+[node name="RightWallShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
+shape = SubResource("BoxShape3D_side")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mesh = SubResource("BoxMesh_roof")
+
+[node name="RoofShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("BoxShape3D_roof")
+
+[node name="Light1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -10)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.5
+omni_range = 9.0
+
+[node name="Light2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.5
+omni_range = 9.0
+
+[node name="Light3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 10)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.5
+omni_range = 9.0

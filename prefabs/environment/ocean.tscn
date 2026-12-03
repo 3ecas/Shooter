@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/ocean.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/ocean.tres" id="2_mat"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+material = ExtResource("2_mat")
+size = Vector2(120, 120)
+subdivide_width = 200
+subdivide_depth = 200
+
+[node name="Ocean" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1")
+script = ExtResource("1_script")
