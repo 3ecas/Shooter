@@ -18,6 +18,7 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 | W A S D | Move |
 | Mouse | Look |
 | Left click | Fire (hold for auto) |
+| R | Reload (also automatic when the magazine empties) |
 | Space | Jump |
 | Esc | Release mouse (click to recapture) |
 
@@ -31,12 +32,19 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
   weapons/gun.tscn      Gun mesh + Muzzle marker; references the projectile prefab
   weapons/projectile.tscn  Small cube bullet (RigidBody3D)
   environment/          floor, boundary_wall, building_small/large/tall,
-                        wall_low, crate, pillar, lighting (sky + sun)
-  ui/hud.tscn           Crosshair + controls hint
+                        wall_low, crate, pillar, lighting (sky + sun),
+                        target (shootable, has Health, respawns)
+  effects/              impact_sparks, target_break (one-shot particles)
+  ui/hud.tscn           Crosshair, ammo, reload indicator, score, hint
 scripts/            Behaviour only, one script per prefab that needs logic
-  player/player.gd      Movement, mouse look, jump, fire input
-  weapons/gun.gd        Fire rate + spawning projectiles at the muzzle
-  weapons/projectile.gd Lifetime + destroy on impact
+  autoload/game_events.gd  Global signal bus (ammo, reload, target destroyed)
+  components/health.gd  Reusable Health node: take_damage(), damaged/died signals
+  player/player.gd      Movement, mouse look, jump, fire/reload input
+  weapons/gun.gd        Fire rate, magazine/reserve ammo, reload
+  weapons/projectile.gd Damage, lifetime, impact effect
+  environment/target.gd Hit flash, break, respawn
+  effects/one_shot_particles.gd  Play once, then free
+  ui/hud.gd             Updates HUD labels from GameEvents
 materials/          Shared StandardMaterial3D resources
 ```
 
@@ -50,5 +58,11 @@ materials/          Shared StandardMaterial3D resources
   one at `y = 0` sits it on the floor (the floor's origin is its top surface).
 - Physics layers: `1 world`, `2 player`, `3 projectiles`. Projectiles only
   collide with the world, so you can't shoot yourself.
+- Anything with a child node named `Health` (using `components/health.gd`)
+  can be damaged by projectiles.
+- Cross-scene communication goes through the `GameEvents` autoload signals
+  rather than direct node references.
+- Signal wiring inside a prefab is done in the scene (`[connection]`), so it is
+  visible in the editor's Node → Signals tab.
 - To make a new building/obstacle: duplicate a prefab in `prefabs/environment/`,
   change the BoxMesh and BoxShape3D size, then drop it into the map.

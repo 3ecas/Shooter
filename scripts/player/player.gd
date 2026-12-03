@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 	velocity.z = lerpf(velocity.z, target.z, clampf(accel * delta, 0.0, 1.0))
 	move_and_slide()
 
+	if Input.is_action_just_pressed("reload"):
+		gun.reload()
 	if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		gun.try_fire(_get_aim_point())
 

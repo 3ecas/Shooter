@@ -9,3 +9,6 @@
 - Levels are composed of prefab instances only.
 - Physics layers: 1 world, 2 player, 3 projectiles.
 - Update README.md's layout section when adding prefabs or scripts.
+- Damage: give a prefab a child `Health` node (scripts/components/health.gd).
+- Cross-scene events go through the `GameEvents` autoload; wire signals inside
+  a prefab via `[connection]` entries in the .tscn.

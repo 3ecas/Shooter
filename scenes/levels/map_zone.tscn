@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://prefabs/environment/lighting.tscn" id="1_lighting"]
 [ext_resource type="PackedScene" path="res://prefabs/player/player.tscn" id="2_player"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/environment/wall_low.tscn" id="9_wall_low"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/crate.tscn" id="10_crate"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/pillar.tscn" id="11_pillar"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/target.tscn" id="12_target"]
 
 [node name="MapZone" type="Node3D"]
 
@@ -105,6 +106,37 @@ transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 30)
 [node name="Pillar4" parent="Obstacles" instance=ExtResource("11_pillar")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
 
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="Target1" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0, -12)
+
+[node name="Target2" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(-0.948683, 0, 0.316228, 0, 1, 0, -0.316228, 0, -0.948683, 6, 0, -18)
+
+[node name="Target3" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(-0.316228, 0, -0.948683, 0, 1, 0, 0.948683, 0, -0.316228, -12, 0, -4)
+
+[node name="Target4" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(0.164399, 0, 0.986394, 0, 1, 0, -0.986394, 0, 0.164399, 12, 0, 2)
+
+[node name="Target5" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(0.970143, 0, -0.242536, 0, 1, 0, 0.242536, 0, 0.970143, -4, 0, 16)
+
+[node name="Target6" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(0.773957, 0, 0.633238, 0, 1, 0, -0.633238, 0, 0.773957, 18, 0, 22)
+
+[node name="Target7" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(-0.5547, 0, -0.83205, 0, 1, 0, 0.83205, 0, -0.5547, -24, 0, -16)
+
+[node name="Target8" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(0.724138, 0, 0.689655, 0, 1, 0, -0.689655, 0, 0.724138, 4.7, 3, 4.1)
+
+[node name="Target9" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(-0.304776, 0, 0.952424, 0, 1, 0, -0.952424, 0, -0.304776, 25, 0, -8)
+
+[node name="Target10" parent="Targets" instance=ExtResource("12_target")]
+transform = Transform3D(0.857493, 0, -0.514496, 0, 1, 0, 0.514496, 0, 0.857493, -18, 0, 30)
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
