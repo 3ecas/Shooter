@@ -1,18 +1,31 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/weapons/projectile.gd" id="1_script"]
-[ext_resource type="Material" path="res://materials/enemy_bullet.tres" id="2_mat"]
-[ext_resource type="PackedScene" path="res://prefabs/effects/impact_sparks.tscn" id="3_impact"]
+[ext_resource type="Material" path="res://materials/ink_blob.tres" id="2_blob"]
+[ext_resource type="PackedScene" path="res://prefabs/effects/ink_splash.tscn" id="3_splash"]
+[ext_resource type="PackedScene" path="res://prefabs/effects/ink_splat.tscn" id="4_splat"]
+[ext_resource type="Material" path="res://materials/ink_droplet.tres" id="5_droplet"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_1"]
-material = ExtResource("2_mat")
-radius = 0.12
-height = 0.24
-radial_segments = 12
-rings = 6
+[sub_resource type="SphereMesh" id="SphereMesh_blob"]
+material = ExtResource("2_blob")
+radius = 0.13
+height = 0.26
+radial_segments = 16
+rings = 8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
-radius = 0.12
+radius = 0.13
+
+[sub_resource type="SphereMesh" id="SphereMesh_drop"]
+material = ExtResource("5_droplet")
+radius = 0.035
+height = 0.07
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="EnemyProjectile" type="RigidBody3D"]
 collision_layer = 4
@@ -24,10 +37,29 @@ max_contacts_reported = 1
 script = ExtResource("1_script")
 damage = 10.0
 lifetime = 4.0
-impact_effect = ExtResource("3_impact")
+ink_color = Color(0.95, 0.1, 0.45, 1)
+splash_effect = ExtResource("3_splash")
+splat_decal = ExtResource("4_splat")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("SphereMesh_1")
+[node name="Blob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.7, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_blob")
+
+[node name="Trail" type="CPUParticles3D" parent="."]
+amount = 14
+lifetime = 0.3
+mesh = SubResource("SphereMesh_drop")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 0, 1)
+spread = 25.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_shrink")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_1")

@@ -31,8 +31,8 @@ scenes/levels/      Playable levels, built only from prefab instances
 prefabs/            Reusable scenes ("prefabs") — drag into any level
   player/player.tscn    Small cube player + camera rig (SpringArm) + gun mount + Health
   weapons/gun.tscn      Gun mesh + Muzzle marker; references the projectile prefab
-  weapons/projectile.tscn       Player bullet (hits world + enemies)
-  weapons/enemy_projectile.tscn Enemy bullet (hits world + player)
+  weapons/projectile.tscn       Player ink blob, blue (hits world + enemies)
+  weapons/enemy_projectile.tscn Enemy ink blob, pink (hits world + player)
   enemies/ranged_enemy.tscn  Hunts you over the navmesh, shoots when it has a clear line
   enemies/melee_enemy.tscn   Hunts you, swings a sword (AnimationPlayer "swing") that
                              damages, knocks back and stuns
@@ -40,7 +40,9 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
                         wall_low, crate, pillar, lighting (sky + sun),
                         target (shootable, has Health, respawns),
                         nav_region (enemy navmesh, baked at start)
-  effects/              impact_sparks, target_break (one-shot particles)
+  effects/ink_splash.tscn  Droplets thrown off the surface on impact
+  effects/ink_splat.tscn   Ink stain decal left on the surface (3 random shapes)
+  effects/target_break.tscn  Target shatter particles
   ui/hud.tscn           Crosshair, ammo, reload, score, health bar, stun, damage flash
   ui/pause_menu.tscn    Esc menu: Resume / Settings (sensitivity slider) / Quit
 scripts/            Behaviour only, one script per prefab that needs logic
@@ -49,16 +51,19 @@ scripts/            Behaviour only, one script per prefab that needs logic
   components/health.gd  Reusable Health node: take_damage(), damaged/died signals
   player/player.gd      Movement, mouse look, jump, fire/reload, stun, respawn on death
   weapons/gun.gd        Fire rate, magazine/reserve ammo, reload
-  weapons/projectile.gd Damage, lifetime, impact effect
+  weapons/projectile.gd Ink blob: damage, ink colour, splash + stain on impact
   enemies/enemy.gd      Base enemy: idle -> chase (NavigationAgent3D) -> attack, hit flash, respawn
   enemies/ranged_enemy.gd  Line-of-sight check, aim spread, fire interval
   enemies/melee_enemy.gd   Sword swing, hit arc, damage, stun, knockback
   environment/target.gd Hit flash, break, respawn
   environment/nav_region.gd  Bakes the navmesh from the "navmesh_source" group at start
   effects/one_shot_particles.gd  Play once, then free
+  effects/ink_splat.gd  Places/tints the stain, fades it out, caps the stain count
   ui/hud.gd             Updates HUD from GameEvents
   ui/pause_menu.gd      Pause/unpause, settings panel, quit
-materials/          Shared StandardMaterial3D resources
+materials/          Shared material resources
+  shaders/ink_blob.gdshader  Wobbling glossy liquid; colour is a per-instance uniform
+textures/ink/       White ink-splat alpha textures, tinted per projectile
 ```
 
 ### Conventions

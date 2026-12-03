@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3 uid="uid://ch62h3o4232ua"]
 
 [ext_resource type="PackedScene" path="res://prefabs/environment/lighting.tscn" id="1_lighting"]
 [ext_resource type="PackedScene" path="res://prefabs/player/player.tscn" id="2_player"]
@@ -17,162 +17,163 @@
 [ext_resource type="PackedScene" path="res://prefabs/enemies/melee_enemy.tscn" id="15_melee"]
 [ext_resource type="PackedScene" path="res://prefabs/ui/pause_menu.tscn" id="16_pause"]
 
-[node name="MapZone" type="Node3D"]
+[node name="MapZone" type="Node3D" unique_id=1994329914]
 
-[node name="Lighting" parent="." instance=ExtResource("1_lighting")]
+[node name="Lighting" parent="." unique_id=1320779172 instance=ExtResource("1_lighting")]
 
-[node name="Floor" parent="." groups=["navmesh_source"] instance=ExtResource("4_floor")]
+[node name="Floor" parent="." unique_id=1411115071 groups=["navmesh_source"] instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016783476, -1.1920929e-07, -0.0010347366)
 
-[node name="Boundary" type="Node3D" parent="." groups=["navmesh_source"]]
+[node name="Boundary" type="Node3D" parent="." unique_id=819133892 groups=["navmesh_source"]]
 
-[node name="BoundaryWall1" parent="Boundary" instance=ExtResource("5_boundary_wall")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -50.5)
+[node name="BoundaryWall1" parent="Boundary" unique_id=247985539 instance=ExtResource("5_boundary_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.5)
 
-[node name="BoundaryWall2" parent="Boundary" instance=ExtResource("5_boundary_wall")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 50.5)
+[node name="BoundaryWall2" parent="Boundary" unique_id=435212968 instance=ExtResource("5_boundary_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.5)
 
-[node name="BoundaryWall3" parent="Boundary" instance=ExtResource("5_boundary_wall")]
+[node name="BoundaryWall3" parent="Boundary" unique_id=854384771 instance=ExtResource("5_boundary_wall")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -50.5, 0, 0)
 
-[node name="BoundaryWall4" parent="Boundary" instance=ExtResource("5_boundary_wall")]
+[node name="BoundaryWall4" parent="Boundary" unique_id=428731948 instance=ExtResource("5_boundary_wall")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50.5, 0, 0)
 
-[node name="Buildings" type="Node3D" parent="." groups=["navmesh_source"]]
+[node name="Buildings" type="Node3D" parent="." unique_id=632648847 groups=["navmesh_source"]]
 
-[node name="BuildingLarge1" parent="Buildings" instance=ExtResource("7_building_large")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -28, 0, -28)
+[node name="BuildingLarge1" parent="Buildings" unique_id=697064618 instance=ExtResource("7_building_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -28)
 
-[node name="BuildingTall1" parent="Buildings" instance=ExtResource("8_building_tall")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 28, 0, -30)
+[node name="BuildingTall1" parent="Buildings" unique_id=1658401924 instance=ExtResource("8_building_tall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -30)
 
-[node name="BuildingSmall1" parent="Buildings" instance=ExtResource("6_building_small")]
+[node name="BuildingSmall1" parent="Buildings" unique_id=840694745 instance=ExtResource("6_building_small")]
 transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 30, 0, 25)
 
-[node name="BuildingSmall2" parent="Buildings" instance=ExtResource("6_building_small")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -30, 0, 28)
+[node name="BuildingSmall2" parent="Buildings" unique_id=1369811460 instance=ExtResource("6_building_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 28)
 
-[node name="BuildingLarge2" parent="Buildings" instance=ExtResource("7_building_large")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -38)
+[node name="BuildingLarge2" parent="Buildings" unique_id=1275541249 instance=ExtResource("7_building_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -38)
 
-[node name="BuildingTall2" parent="Buildings" instance=ExtResource("8_building_tall")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -38, 0, 5)
+[node name="BuildingTall2" parent="Buildings" unique_id=413802662 instance=ExtResource("8_building_tall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, 5)
 
-[node name="BuildingSmall3" parent="Buildings" instance=ExtResource("6_building_small")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
+[node name="BuildingSmall3" parent="Buildings" unique_id=1104597449 instance=ExtResource("6_building_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
 
-[node name="BuildingSmall4" parent="Buildings" instance=ExtResource("6_building_small")]
+[node name="BuildingSmall4" parent="Buildings" unique_id=841925571 instance=ExtResource("6_building_small")]
 transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -14, 0, 12)
 
-[node name="Obstacles" type="Node3D" parent="." groups=["navmesh_source"]]
+[node name="Obstacles" type="Node3D" parent="." unique_id=2127652853 groups=["navmesh_source"]]
 
-[node name="WallLow1" parent="Obstacles" instance=ExtResource("9_wall_low")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+[node name="WallLow1" parent="Obstacles" unique_id=862695707 instance=ExtResource("9_wall_low")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 
-[node name="WallLow2" parent="Obstacles" instance=ExtResource("9_wall_low")]
+[node name="WallLow2" parent="Obstacles" unique_id=1728889443 instance=ExtResource("9_wall_low")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, 18)
 
-[node name="WallLow3" parent="Obstacles" instance=ExtResource("9_wall_low")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -12)
+[node name="WallLow3" parent="Obstacles" unique_id=1904399399 instance=ExtResource("9_wall_low")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12)
 
-[node name="WallLow4" parent="Obstacles" instance=ExtResource("9_wall_low")]
+[node name="WallLow4" parent="Obstacles" unique_id=386560497 instance=ExtResource("9_wall_low")]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 20, 0, 8)
 
-[node name="Crate1" parent="Obstacles" instance=ExtResource("10_crate")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+[node name="Crate1" parent="Obstacles" unique_id=787721606 instance=ExtResource("10_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
 
-[node name="Crate2" parent="Obstacles" instance=ExtResource("10_crate")]
+[node name="Crate2" parent="Obstacles" unique_id=780149273 instance=ExtResource("10_crate")]
 transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 5.6, 0, 4.3)
 
-[node name="Crate3" parent="Obstacles" instance=ExtResource("10_crate")]
+[node name="Crate3" parent="Obstacles" unique_id=379235166 instance=ExtResource("10_crate")]
 transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 4.7, 1.5, 4.1)
 
-[node name="Crate4" parent="Obstacles" instance=ExtResource("10_crate")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+[node name="Crate4" parent="Obstacles" unique_id=1266219446 instance=ExtResource("10_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
 
-[node name="Crate5" parent="Obstacles" instance=ExtResource("10_crate")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -20, 0, -8)
+[node name="Crate5" parent="Obstacles" unique_id=1125443188 instance=ExtResource("10_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -8)
 
-[node name="Crate6" parent="Obstacles" instance=ExtResource("10_crate")]
+[node name="Crate6" parent="Obstacles" unique_id=15413082 instance=ExtResource("10_crate")]
 transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 22, 0, -18)
 
-[node name="Crate7" parent="Obstacles" instance=ExtResource("10_crate")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3, 0, 22)
+[node name="Crate7" parent="Obstacles" unique_id=1562514626 instance=ExtResource("10_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 22)
 
-[node name="Pillar1" parent="Obstacles" instance=ExtResource("11_pillar")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -24)
+[node name="Pillar1" parent="Obstacles" unique_id=249087180 instance=ExtResource("11_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -24)
 
-[node name="Pillar2" parent="Obstacles" instance=ExtResource("11_pillar")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -24)
+[node name="Pillar2" parent="Obstacles" unique_id=732302883 instance=ExtResource("11_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -24)
 
-[node name="Pillar3" parent="Obstacles" instance=ExtResource("11_pillar")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 30)
+[node name="Pillar3" parent="Obstacles" unique_id=236694582 instance=ExtResource("11_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 30)
 
-[node name="Pillar4" parent="Obstacles" instance=ExtResource("11_pillar")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
+[node name="Pillar4" parent="Obstacles" unique_id=927727002 instance=ExtResource("11_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
 
-[node name="Targets" type="Node3D" parent="."]
+[node name="Targets" type="Node3D" parent="." unique_id=595845187]
 
-[node name="Target1" parent="Targets" instance=ExtResource("12_target")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0, -12)
+[node name="Target1" parent="Targets" unique_id=1368178418 instance=ExtResource("12_target")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -12)
 
-[node name="Target2" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target2" parent="Targets" unique_id=2028495903 instance=ExtResource("12_target")]
 transform = Transform3D(-0.948683, 0, 0.316228, 0, 1, 0, -0.316228, 0, -0.948683, 6, 0, -18)
 
-[node name="Target3" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target3" parent="Targets" unique_id=1724967492 instance=ExtResource("12_target")]
 transform = Transform3D(-0.316228, 0, -0.948683, 0, 1, 0, 0.948683, 0, -0.316228, -12, 0, -4)
 
-[node name="Target4" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target4" parent="Targets" unique_id=1540437329 instance=ExtResource("12_target")]
 transform = Transform3D(0.164399, 0, 0.986394, 0, 1, 0, -0.986394, 0, 0.164399, 12, 0, 2)
 
-[node name="Target5" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target5" parent="Targets" unique_id=1063726059 instance=ExtResource("12_target")]
 transform = Transform3D(0.970143, 0, -0.242536, 0, 1, 0, 0.242536, 0, 0.970143, -4, 0, 16)
 
-[node name="Target6" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target6" parent="Targets" unique_id=1282688613 instance=ExtResource("12_target")]
 transform = Transform3D(0.773957, 0, 0.633238, 0, 1, 0, -0.633238, 0, 0.773957, 18, 0, 22)
 
-[node name="Target7" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target7" parent="Targets" unique_id=2061642746 instance=ExtResource("12_target")]
 transform = Transform3D(-0.5547, 0, -0.83205, 0, 1, 0, 0.83205, 0, -0.5547, -24, 0, -16)
 
-[node name="Target8" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target8" parent="Targets" unique_id=1091799097 instance=ExtResource("12_target")]
 transform = Transform3D(0.724138, 0, 0.689655, 0, 1, 0, -0.689655, 0, 0.724138, 4.7, 3, 4.1)
 
-[node name="Target9" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target9" parent="Targets" unique_id=1698697705 instance=ExtResource("12_target")]
 transform = Transform3D(-0.304776, 0, 0.952424, 0, 1, 0, -0.952424, 0, -0.304776, 25, 0, -8)
 
-[node name="Target10" parent="Targets" instance=ExtResource("12_target")]
+[node name="Target10" parent="Targets" unique_id=751760203 instance=ExtResource("12_target")]
 transform = Transform3D(0.857493, 0, -0.514496, 0, 1, 0, 0.514496, 0, 0.857493, -18, 0, 30)
 
-[node name="NavRegion" parent="." instance=ExtResource("13_nav")]
+[node name="NavRegion" parent="." unique_id=1138428167 instance=ExtResource("13_nav")]
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=9227839 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="HUD" parent="." instance=ExtResource("3_hud")]
+[node name="HUD" parent="." unique_id=1048342935 instance=ExtResource("3_hud")]
 
-[node name="Enemies" type="Node3D" parent="."]
+[node name="Enemies" type="Node3D" parent="." unique_id=184055689]
 
-[node name="RangedEnemy1" parent="Enemies" instance=ExtResource("14_ranged")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 0, -30)
+[node name="RangedEnemy1" parent="Enemies" unique_id=314955 instance=ExtResource("14_ranged")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -30)
 
-[node name="RangedEnemy2" parent="Enemies" instance=ExtResource("14_ranged")]
+[node name="RangedEnemy2" parent="Enemies" unique_id=2008773234 instance=ExtResource("14_ranged")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 35, 0, 0)
 
-[node name="RangedEnemy3" parent="Enemies" instance=ExtResource("14_ranged")]
+[node name="RangedEnemy3" parent="Enemies" unique_id=233027860 instance=ExtResource("14_ranged")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -25, 0, 38)
 
-[node name="RangedEnemy4" parent="Enemies" instance=ExtResource("14_ranged")]
+[node name="RangedEnemy4" parent="Enemies" unique_id=1054383551 instance=ExtResource("14_ranged")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -40, 0, -20)
 
-[node name="MeleeEnemy1" parent="Enemies" instance=ExtResource("15_melee")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0, -20)
+[node name="MeleeEnemy1" parent="Enemies" unique_id=1802498508 instance=ExtResource("15_melee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -20)
 
-[node name="MeleeEnemy2" parent="Enemies" instance=ExtResource("15_melee")]
+[node name="MeleeEnemy2" parent="Enemies" unique_id=1757783696 instance=ExtResource("15_melee")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -12, 0, 25)
 
-[node name="MeleeEnemy3" parent="Enemies" instance=ExtResource("15_melee")]
+[node name="MeleeEnemy3" parent="Enemies" unique_id=919400763 instance=ExtResource("15_melee")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 25, 0, 15)
 
-[node name="MeleeEnemy4" parent="Enemies" instance=ExtResource("15_melee")]
+[node name="MeleeEnemy4" parent="Enemies" unique_id=27188486 instance=ExtResource("15_melee")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -25, 0, 0)
 
-[node name="PauseMenu" parent="." instance=ExtResource("16_pause")]
+[node name="PauseMenu" parent="." unique_id=1940117568 instance=ExtResource("16_pause")]
