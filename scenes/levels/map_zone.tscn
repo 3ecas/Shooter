@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" path="res://prefabs/environment/boundary_wall.tscn" id="5_boundary_wall"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/building_small.tscn" id="6_building_small"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/building_large.tscn" id="7_building_large"]
-[ext_resource type="PackedScene" path="res://prefabs/environment/building_tall.tscn" id="8_building_tall"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/wall_low.tscn" id="9_wall_low"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/crate.tscn" id="10_crate"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/pillar.tscn" id="11_pillar"]
@@ -15,11 +14,11 @@
 [ext_resource type="PackedScene" path="res://prefabs/environment/nav_region.tscn" id="13_nav"]
 [ext_resource type="PackedScene" path="res://prefabs/enemies/rival.tscn" id="14_rival"]
 [ext_resource type="PackedScene" path="res://prefabs/game/duel_manager.tscn" id="15_duel"]
-[ext_resource type="PackedScene" path="res://prefabs/environment/building_tower.tscn" id="19_tower"]
-[ext_resource type="PackedScene" path="res://prefabs/environment/building_skyscraper.tscn" id="20_skyscraper"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/pause_menu.tscn" id="16_pause"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/spawn_pad_player.tscn" id="17_pad_player"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/spawn_pad_rival.tscn" id="18_pad_rival"]
-[ext_resource type="PackedScene" path="res://prefabs/ui/pause_menu.tscn" id="16_pause"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/building_tower.tscn" id="19_tower"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/building_skyscraper.tscn" id="20_skyscraper"]
 
 [node name="MapZone" type="Node3D" unique_id=1994329914]
 
@@ -149,21 +148,21 @@ transform = Transform3D(0.857493, 0, -0.514496, 0, 1, 0, 0.514496, 0, 0.857493, 
 
 [node name="NavRegion" parent="." unique_id=1138428167 instance=ExtResource("13_nav")]
 
-[node name="Duel" type="Node3D" parent="."]
+[node name="Duel" type="Node3D" parent="." unique_id=9278076]
 
-[node name="SpawnPadPlayer" parent="Duel" instance=ExtResource("17_pad_player")]
+[node name="SpawnPadPlayer" parent="Duel" unique_id=235967973 instance=ExtResource("17_pad_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
 
-[node name="SpawnPadRival" parent="Duel" instance=ExtResource("18_pad_rival")]
+[node name="SpawnPadRival" parent="Duel" unique_id=123493812 instance=ExtResource("18_pad_rival")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
 
-[node name="Player" parent="Duel" instance=ExtResource("2_player")]
+[node name="Player" parent="Duel" unique_id=1748407136 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 42)
 
-[node name="Rival" parent="Duel" instance=ExtResource("14_rival")]
+[node name="Rival" parent="Duel" unique_id=327379294 instance=ExtResource("14_rival")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.1, -26)
 
-[node name="DuelManager" parent="Duel" instance=ExtResource("15_duel")]
+[node name="DuelManager" parent="Duel" unique_id=1858544271 instance=ExtResource("15_duel")]
 
 [node name="HUD" parent="." unique_id=1048342935 instance=ExtResource("3_hud")]
 
