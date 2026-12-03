@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://prefabs/environment/lighting.tscn" id="1_lighting"]
 [ext_resource type="PackedScene" path="res://prefabs/player/player.tscn" id="2_player"]
@@ -12,14 +12,18 @@
 [ext_resource type="PackedScene" path="res://prefabs/environment/crate.tscn" id="10_crate"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/pillar.tscn" id="11_pillar"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/target.tscn" id="12_target"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/nav_region.tscn" id="13_nav"]
+[ext_resource type="PackedScene" path="res://prefabs/enemies/ranged_enemy.tscn" id="14_ranged"]
+[ext_resource type="PackedScene" path="res://prefabs/enemies/melee_enemy.tscn" id="15_melee"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/pause_menu.tscn" id="16_pause"]
 
 [node name="MapZone" type="Node3D"]
 
 [node name="Lighting" parent="." instance=ExtResource("1_lighting")]
 
-[node name="Floor" parent="." instance=ExtResource("4_floor")]
+[node name="Floor" parent="." groups=["navmesh_source"] instance=ExtResource("4_floor")]
 
-[node name="Boundary" type="Node3D" parent="."]
+[node name="Boundary" type="Node3D" parent="." groups=["navmesh_source"]]
 
 [node name="BoundaryWall1" parent="Boundary" instance=ExtResource("5_boundary_wall")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -50.5)
@@ -33,7 +37,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -50.5, 0, 0)
 [node name="BoundaryWall4" parent="Boundary" instance=ExtResource("5_boundary_wall")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50.5, 0, 0)
 
-[node name="Buildings" type="Node3D" parent="."]
+[node name="Buildings" type="Node3D" parent="." groups=["navmesh_source"]]
 
 [node name="BuildingLarge1" parent="Buildings" instance=ExtResource("7_building_large")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -28, 0, -28)
@@ -59,7 +63,7 @@ transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
 [node name="BuildingSmall4" parent="Buildings" instance=ExtResource("6_building_small")]
 transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -14, 0, 12)
 
-[node name="Obstacles" type="Node3D" parent="."]
+[node name="Obstacles" type="Node3D" parent="." groups=["navmesh_source"]]
 
 [node name="WallLow1" parent="Obstacles" instance=ExtResource("9_wall_low")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
@@ -137,7 +141,38 @@ transform = Transform3D(-0.304776, 0, 0.952424, 0, 1, 0, -0.952424, 0, -0.304776
 
 [node name="Target10" parent="Targets" instance=ExtResource("12_target")]
 transform = Transform3D(0.857493, 0, -0.514496, 0, 1, 0, 0.514496, 0, 0.857493, -18, 0, 30)
+
+[node name="NavRegion" parent="." instance=ExtResource("13_nav")]
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="RangedEnemy1" parent="Enemies" instance=ExtResource("14_ranged")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 0, -30)
+
+[node name="RangedEnemy2" parent="Enemies" instance=ExtResource("14_ranged")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 35, 0, 0)
+
+[node name="RangedEnemy3" parent="Enemies" instance=ExtResource("14_ranged")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -25, 0, 38)
+
+[node name="RangedEnemy4" parent="Enemies" instance=ExtResource("14_ranged")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -40, 0, -20)
+
+[node name="MeleeEnemy1" parent="Enemies" instance=ExtResource("15_melee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0, -20)
+
+[node name="MeleeEnemy2" parent="Enemies" instance=ExtResource("15_melee")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -12, 0, 25)
+
+[node name="MeleeEnemy3" parent="Enemies" instance=ExtResource("15_melee")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 25, 0, 15)
+
+[node name="MeleeEnemy4" parent="Enemies" instance=ExtResource("15_melee")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -25, 0, 0)
+
+[node name="PauseMenu" parent="." instance=ExtResource("16_pause")]

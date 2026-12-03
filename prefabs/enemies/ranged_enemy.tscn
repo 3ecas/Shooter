@@ -1,0 +1,77 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ranged_enemy.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/enemy_ranged.tres" id="2_mat"]
+[ext_resource type="Material" path="res://materials/enemy_visor.tres" id="3_visor"]
+[ext_resource type="Material" path="res://materials/gun.tres" id="4_gun"]
+[ext_resource type="Material" path="res://materials/hit_flash.tres" id="5_flash"]
+[ext_resource type="PackedScene" path="res://prefabs/effects/target_break.tscn" id="6_break"]
+[ext_resource type="PackedScene" path="res://prefabs/weapons/enemy_projectile.tscn" id="7_proj"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="8_health"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+material = ExtResource("2_mat")
+radius = 0.35
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = ExtResource("3_visor")
+size = Vector3(0.42, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun"]
+material = ExtResource("4_gun")
+size = Vector3(0.12, 0.14, 0.6)
+
+[node name="RangedEnemy" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("1_script")
+projectile_scene = ExtResource("7_proj")
+move_speed = 3.5
+attack_range = 16.0
+points = 30
+hit_flash_material = ExtResource("5_flash")
+break_effect = ExtResource("6_break")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_1")
+
+[node name="Visor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.3)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="GunMount" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.0, -0.3)
+
+[node name="GunMesh" type="MeshInstance3D" parent="GunMount"]
+mesh = SubResource("BoxMesh_gun")
+
+[node name="Muzzle" type="Marker3D" parent="GunMount"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.8
+height = 1.6
+radius = 0.4
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("8_health")
+max_health = 60.0
+
+[node name="RespawnTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[connection signal="damaged" from="Health" to="." method="_on_damaged"]
+[connection signal="died" from="Health" to="." method="_on_died"]
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]

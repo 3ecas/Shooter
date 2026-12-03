@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/projectile.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/enemy_bullet.tres" id="2_mat"]
+[ext_resource type="PackedScene" path="res://prefabs/effects/impact_sparks.tscn" id="3_impact"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+material = ExtResource("2_mat")
+radius = 0.12
+height = 0.24
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.12
+
+[node name="EnemyProjectile" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 3
+gravity_scale = 0.0
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_script")
+damage = 10.0
+lifetime = 4.0
+impact_effect = ExtResource("3_impact")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_1")

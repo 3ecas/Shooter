@@ -20,31 +20,44 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 | Left click | Fire (hold for auto) |
 | R | Reload (also automatic when the magazine empties) |
 | Space | Jump |
-| Esc | Release mouse (click to recapture) |
+| Esc | Pause menu: Resume, Settings (mouse sensitivity), Quit |
 
 ## Project layout
 
 ```
 scenes/levels/      Playable levels, built only from prefab instances
-  map_zone.tscn       Main map: floor, boundary, buildings, obstacles, player, HUD
+  map_zone.tscn       Main map: floor, boundary, buildings, obstacles, targets,
+                      enemies, nav region, player, HUD, pause menu
 prefabs/            Reusable scenes ("prefabs") — drag into any level
-  player/player.tscn    Cube player + camera rig (SpringArm) + gun mount
+  player/player.tscn    Small cube player + camera rig (SpringArm) + gun mount + Health
   weapons/gun.tscn      Gun mesh + Muzzle marker; references the projectile prefab
-  weapons/projectile.tscn  Small cube bullet (RigidBody3D)
+  weapons/projectile.tscn       Player bullet (hits world + enemies)
+  weapons/enemy_projectile.tscn Enemy bullet (hits world + player)
+  enemies/ranged_enemy.tscn  Hunts you over the navmesh, shoots when it has a clear line
+  enemies/melee_enemy.tscn   Hunts you, swings a sword (AnimationPlayer "swing") that
+                             damages, knocks back and stuns
   environment/          floor, boundary_wall, building_small/large/tall,
                         wall_low, crate, pillar, lighting (sky + sun),
-                        target (shootable, has Health, respawns)
+                        target (shootable, has Health, respawns),
+                        nav_region (enemy navmesh, baked at start)
   effects/              impact_sparks, target_break (one-shot particles)
-  ui/hud.tscn           Crosshair, ammo, reload indicator, score, hint
+  ui/hud.tscn           Crosshair, ammo, reload, score, health bar, stun, damage flash
+  ui/pause_menu.tscn    Esc menu: Resume / Settings (sensitivity slider) / Quit
 scripts/            Behaviour only, one script per prefab that needs logic
-  autoload/game_events.gd  Global signal bus (ammo, reload, target destroyed)
+  autoload/game_events.gd  Global signal bus (ammo, reload, score, player health/stun, pause)
+  autoload/settings.gd  Player settings (mouse sensitivity), saved to user://settings.cfg
   components/health.gd  Reusable Health node: take_damage(), damaged/died signals
-  player/player.gd      Movement, mouse look, jump, fire/reload input
+  player/player.gd      Movement, mouse look, jump, fire/reload, stun, respawn on death
   weapons/gun.gd        Fire rate, magazine/reserve ammo, reload
   weapons/projectile.gd Damage, lifetime, impact effect
+  enemies/enemy.gd      Base enemy: idle -> chase (NavigationAgent3D) -> attack, hit flash, respawn
+  enemies/ranged_enemy.gd  Line-of-sight check, aim spread, fire interval
+  enemies/melee_enemy.gd   Sword swing, hit arc, damage, stun, knockback
   environment/target.gd Hit flash, break, respawn
+  environment/nav_region.gd  Bakes the navmesh from the "navmesh_source" group at start
   effects/one_shot_particles.gd  Play once, then free
-  ui/hud.gd             Updates HUD labels from GameEvents
+  ui/hud.gd             Updates HUD from GameEvents
+  ui/pause_menu.gd      Pause/unpause, settings panel, quit
 materials/          Shared StandardMaterial3D resources
 ```
 
@@ -56,8 +69,12 @@ materials/          Shared StandardMaterial3D resources
   speed, fire rate, jump height etc. in the Inspector.
 - Environment prefabs have their origin at the **bottom centre**, so placing
   one at `y = 0` sits it on the floor (the floor's origin is its top surface).
-- Physics layers: `1 world`, `2 player`, `3 projectiles`. Projectiles only
-  collide with the world, so you can't shoot yourself.
+- Physics layers: `1 world`, `2 player`, `3 projectiles`, `4 enemies`. Player
+  bullets hit world + enemies, enemy bullets hit world + player, so nobody
+  shoots themselves or their own side.
+- Enemies path over the navmesh baked from nodes in the `navmesh_source`
+  group (Floor, Boundary, Buildings, Obstacles in the map). Put new static
+  geometry under one of those so enemies walk around it.
 - Anything with a child node named `Health` (using `components/health.gd`)
   can be damaged by projectiles.
 - Cross-scene communication goes through the `GameEvents` autoload signals
