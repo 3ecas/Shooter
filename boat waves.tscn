@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1v8t3iwlrteg"]
 
-[ext_resource type="PackedScene" path="res://prefabs/environment/lighting.tscn" id="1_lighting"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/storm_weather.tscn" id="1_weather"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/ocean.tscn" id="2_ocean"]
 [ext_resource type="PackedScene" path="res://prefabs/environment/raft.tscn" id="3_raft"]
 [ext_resource type="PackedScene" path="res://prefabs/player/player.tscn" id="4_player"]
@@ -9,18 +9,20 @@
 
 [node name="Node3D" type="Node3D" unique_id=1574385879]
 
-[node name="Lighting" parent="." instance=ExtResource("1_lighting")]
-
 [node name="Ocean" parent="." instance=ExtResource("2_ocean")]
+
+[node name="StormWeather" parent="." node_paths=PackedStringArray("ocean") instance=ExtResource("1_weather")]
+ocean = NodePath("../Ocean")
 
 [node name="Raft" parent="." node_paths=PackedStringArray("ocean") instance=ExtResource("3_raft")]
 ocean = NodePath("../Ocean")
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
-[node name="RaftTest" parent="." node_paths=PackedStringArray("ocean", "raft", "player") instance=ExtResource("5_test")]
+[node name="RaftTest" parent="." node_paths=PackedStringArray("ocean", "weather", "raft", "player") instance=ExtResource("5_test")]
 ocean = NodePath("../Ocean")
+weather = NodePath("../StormWeather")
 raft = NodePath("../Raft")
 player = NodePath("../Player")
 

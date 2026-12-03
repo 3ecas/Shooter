@@ -5,11 +5,33 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 material = ExtResource("2_mat")
-size = Vector2(120, 120)
-subdivide_width = 200
-subdivide_depth = 200
+size = Vector2(420, 420)
+subdivide_width = 600
+subdivide_depth = 600
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mid"]
+material = ExtResource("2_mat")
+size = Vector2(2000, 2000)
+subdivide_width = 800
+subdivide_depth = 800
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_far"]
+material = ExtResource("2_mat")
+size = Vector2(8000, 8000)
+subdivide_width = 400
+subdivide_depth = 400
 
 [node name="Ocean" type="MeshInstance3D"]
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_1")
 script = ExtResource("1_script")
+
+[node name="MidOcean" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+instance_shader_parameters/hole_size = 209.0
+mesh = SubResource("PlaneMesh_mid")
+
+[node name="FarOcean" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+instance_shader_parameters/hole_size = 999.0
+mesh = SubResource("PlaneMesh_far")

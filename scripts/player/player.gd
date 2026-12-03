@@ -42,6 +42,9 @@ var _stun_left: float = 0.0
 var _spawn_transform: Transform3D
 ## True after letting go of a web until you land: air movement keeps speed.
 var _air_momentum: bool = false
+## Set while steering something (e.g. a RaftHelm): no walking, looking or
+## firing; whoever seated the player moves them.
+var _seated: bool = false
 
 
 func _ready() -> void:
@@ -52,7 +55,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _seated:
 		var sens := mouse_sensitivity * Settings.mouse_sensitivity
 		rotate_y(-event.relative.x * sens)
 		head.rotation.x = clampf(
@@ -66,6 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _seated:
+		return
 	var stunned := is_stunned()
 	if stunned:
 		_stun_left = maxf(_stun_left - delta, 0.0)
@@ -101,6 +106,26 @@ func _physics_process(delta: float) -> void:
 		return
 	if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		hands.try_fire(_get_aim_point())
+
+
+## Hands control to something the player steers: walking, mouse look and
+## firing stop, and the player's camera is switched off until stand_up().
+func sit() -> void:
+	_seated = true
+	grapple.release()
+	velocity = Vector3.ZERO
+	camera.current = false
+
+
+## Back to walking, with the shoulder camera.
+func stand_up() -> void:
+	_seated = false
+	velocity = Vector3.ZERO
+	camera.current = true
+
+
+func is_seated() -> bool:
+	return _seated
 
 
 func is_stunned() -> bool:

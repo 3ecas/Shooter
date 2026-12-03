@@ -22,9 +22,15 @@ first team to 30 kills wins and the match restarts.
 
 The old 1v1 duel against one rival is still in `map_zone.tscn`.
 
-**Raft test** (`boat waves.tscn`, open it and press F6): the player on a small
-raft floating on an ocean. The sea is calm for 3 s, then builds to rough
-waves; the top-right panel shows time on the raft, best time and falls
+**Raft test** (`boat waves.tscn`, open it and press F6): the player on a
+4 x 6 m raft floating on an FFT ocean. It's sunny with a gentle sea for 8 s,
+then over 10 s the sky turns dark, rain and lightning start and the sea
+builds into a chaotic storm: big waves (about 9 m significant height, 12 m
+from trough to crest) crossing in every direction, with chop and swells on
+top. Walk to the helm at the back of the raft and press E to steer (W/S
+forward/back, A/D turn, mouse swings the camera around the raft); E again
+lets go and returns to the shoulder view. The top-right panel shows the
+weather, the wave height at the raft, time on the raft, best time and falls
 (falling in puts you back on the raft).
 
 ## Controls
@@ -36,6 +42,7 @@ waves; the top-right panel shows time on the raft, best time and falls
 | Left click | Throw ink (hold to keep throwing, hands alternate). Each throw adds heat; at full heat your hands overheat and lock until they cool. They cool whenever you stop throwing |
 | Right click | Web. **Tap**: sticks to the wall/building under the crosshair and swings you on it (crosshair turns green when there's something to grab). **Hold**: reels you in, building speed; let go to fling yourself with it. Space or another tap lets go |
 | Space | Jump (lets go of the web while swinging) |
+| E | Take / leave the raft helm (raft test) |
 | Esc | Pause menu: Resume, Settings (mouse sensitivity), Quit |
 
 ## Project layout
@@ -66,9 +73,12 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
   game/duel_manager.tscn  Keeps the duel score and resets rounds (1v1 map)
   game/team_match.tscn    Team deathmatch score, win at 30 kills, restart
   game/route_point.tscn   Lane marker; bots pick one of their team's at spawn
-  game/raft_test.tscn     Raft test panel: sea state, time on raft, falls, reset
-  environment/ocean.tscn  Wave surface (shader) with calm -> rough sea state
-  environment/raft.tscn   3 x 2 m floating raft (RigidBody + 4 corner float points)
+  game/raft_test.tscn     Raft test panel: weather, time on raft, falls, reset
+  environment/ocean.tscn  420 m detailed wave surface (storm waves + chop + swells),
+                          a 2 km MidOcean ring (storm waves) and an 8 km FarOcean
+  environment/raft.tscn   4 x 6 m floating raft (RigidBody + 9 float points) with a helm
+  environment/raft_helm.tscn  Steering console: seat, E prompt, interact zone, chase camera
+  environment/storm_weather.tscn  Sky, sun, fog, rain, lightning: sunny -> storm
   enemies/ranged_enemy.tscn  (not in the duel map) Hunts you over the navmesh, shoots when it has a clear line
   enemies/melee_enemy.tscn   (not in the duel map) Hunts you, swings a sword (AnimationPlayer "swing") that
                              damages, knocks back and stuns
@@ -94,8 +104,13 @@ scripts/            Behaviour only, one script per prefab that needs logic
   game/duel_manager.gd  Round scoring, resets both fighters, win/lose, restart
   game/team_match.gd    Team kill score from GameEvents.fighter_died, win/lose, restart
   game/raft_test.gd     Raft test timer, fall detection and reset
-  environment/ocean.gd  Wave height function (same as the shader), calm/rough ramp
+  environment/ocean.gd  Two FFT layers (storm waves + chop) on worker threads, swells,
+                        `storm` 0..1 sets their size; height_at()
+                        matches the shader so floaters ride the visible waves
+  environment/ocean_fft.gd  Tessendorf FFT: Phillips wind spectrum -> heightfield grid
   environment/buoyancy.gd  Floats a RigidBody on the Ocean from its FloatPoints
+  environment/raft_helm.gd  Take/leave the helm (E), push and turn the raft, chase camera
+  environment/weather.gd  Sunny -> storm timeline: sky, sun, fog, rain, lightning, ocean.storm
   player/player.gd      Movement, mouse look, jump, fire, stun, respawn; keeps swing momentum in the air
   player/grapple.gd     Web grapple: aim check, tap = swing on a rope, hold = pull, release fling
   weapons/ink_hands.gd  Throw rate, alternating hands, heat per throw, cooldown, overheat lockout
@@ -116,7 +131,7 @@ scripts/            Behaviour only, one script per prefab that needs logic
   ui/pause_menu.gd      Pause/unpause, settings panel, quit
 materials/          Shared material resources
   web.tres              White unshaded web line
-  ocean.tres / shaders/ocean.gdshader  Moving waves, foam on crests
+  ocean.tres / shaders/ocean.gdshader  Two FFT height layers + swells, storm colours, foam
   raft.tres             Wood colour for the raft
   shaders/ink_blob.gdshader  Wobbling glossy liquid; colour is a per-instance uniform
 textures/ink/       White ink-splat alpha textures, tinted per projectile

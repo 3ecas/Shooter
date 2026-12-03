@@ -3,17 +3,22 @@ extends RigidBody3D
 ## Makes a rigid body float on an Ocean. Every child of the "FloatPoints"
 ## node (set up in the prefab, e.g. the raft's corners) is pushed up by how
 ## deep it sits below the water there, and slowed by the water while it is
-## submerged. Each point pulls only on its own corner, so the body tilts and
-## rocks with the waves.
+## submerged. Each point pulls only on its own part of the body, so with a
+## grid of points the body tilts and rocks along the shape of the waves.
+## Vertical water resistance is measured against the moving surface, so the
+## body rides the waves instead of lagging behind them.
 
 ## The sea to float on; if empty, the first node in the "ocean" group.
 @export var ocean: Ocean
 ## How deep the float points sink at rest (smaller = floats higher, stiffer).
-@export var float_depth: float = 0.12
+@export var float_depth: float = 0.08
 ## Depth past which a point pushes no harder.
 @export var max_depth: float = 0.6
 ## Water resistance on each submerged point (per kg of body mass).
-@export var water_drag: float = 1.5
+@export var water_drag: float = 1.0
+## Vertical resistance relative to the moving surface (per kg). Higher sticks
+## the body to the waves, lower lets it bob.
+@export var heave_drag: float = 7.0
 ## Sideways push down the wave slope, so waves shove the body around.
 @export var wave_push: float = 0.6
 
@@ -42,7 +47,10 @@ func _physics_process(_delta: float) -> void:
 		var force := Vector3.UP * stiffness * minf(depth, max_depth)
 		var point_velocity := linear_velocity + angular_velocity.cross(offset)
 		var wet := clampf(depth / float_depth, 0.0, 1.0)
-		force -= point_velocity * water_drag * mass / n * wet
+		var flat_velocity := Vector3(point_velocity.x, 0.0, point_velocity.z)
+		force -= flat_velocity * water_drag * mass / n * wet
+		var heave := point_velocity.y - ocean.vertical_speed_at(point)
+		force.y -= heave * heave_drag * mass / n * wet
 		if wave_push > 0.0:
 			var dx := ocean.height_at(point + Vector3(0.5, 0, 0)) - ocean.height_at(point - Vector3(0.5, 0, 0))
 			var dz := ocean.height_at(point + Vector3(0, 0, 0.5)) - ocean.height_at(point - Vector3(0, 0, 0.5))

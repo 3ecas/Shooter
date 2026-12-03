@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://uwthj1vy5b7h"]
 
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://db0vb1737n3yw" path="res://scripts/player/player.gd" id="1_script"]
 [ext_resource type="Material" path="res://materials/player.tres" id="2_mat"]
 [ext_resource type="PackedScene" path="res://prefabs/weapons/ink_hands.tscn" id="3_hands"]
-[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" uid="uid://dnui00sbhu8rm" path="res://scripts/components/health.gd" id="4_health"]
 [ext_resource type="Material" path="res://materials/player_legs.tres" id="5_legs"]
 [ext_resource type="Material" path="res://materials/glove.tres" id="6_feet"]
-[ext_resource type="AnimationLibrary" path="res://prefabs/characters/locomotion_library.tres" id="7_anims"]
-[ext_resource type="Script" path="res://scripts/components/locomotion_animator.gd" id="8_animator"]
-[ext_resource type="Script" path="res://scripts/player/grapple.gd" id="9_grapple"]
+[ext_resource type="AnimationLibrary" uid="uid://ns73k1dpanks" path="res://prefabs/characters/locomotion_library.tres" id="7_anims"]
+[ext_resource type="Script" uid="uid://chrexiy88357a" path="res://scripts/components/locomotion_animator.gd" id="8_animator"]
+[ext_resource type="Script" uid="uid://fndq83lfnh86" path="res://scripts/player/grapple.gd" id="9_grapple"]
 [ext_resource type="Material" path="res://materials/web.tres" id="10_web"]
 [ext_resource type="PackedScene" path="res://prefabs/effects/ink_splat.tscn" id="11_splat"]
 
@@ -24,6 +24,9 @@ size = Vector3(0.16, 0.32, 0.18)
 material = ExtResource("6_feet")
 size = Vector3(0.19, 0.07, 0.28)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.6, 0.9, 0.6)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_web"]
 material = ExtResource("10_web")
 top_radius = 0.025
@@ -32,81 +35,76 @@ height = 1.0
 radial_segments = 6
 rings = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
-size = Vector3(0.6, 0.9, 0.6)
-
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=758469103 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_script")
 
-[node name="Rig" type="Node3D" parent="."]
+[node name="Rig" type="Node3D" parent="." unique_id=2034483146]
 
-[node name="Body" type="MeshInstance3D" parent="Rig"]
+[node name="Body" type="MeshInstance3D" parent="Rig" unique_id=389067674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
 mesh = SubResource("BoxMesh_body")
 
-[node name="LeftLeg" type="Node3D" parent="Rig"]
+[node name="LeftLeg" type="Node3D" parent="Rig" unique_id=1086691050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.36, 0)
 
-[node name="Leg" type="MeshInstance3D" parent="Rig/LeftLeg"]
+[node name="Leg" type="MeshInstance3D" parent="Rig/LeftLeg" unique_id=213087043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
 mesh = SubResource("BoxMesh_leg")
 
-[node name="Foot" type="MeshInstance3D" parent="Rig/LeftLeg"]
+[node name="Foot" type="MeshInstance3D" parent="Rig/LeftLeg" unique_id=1370049038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, -0.04)
 mesh = SubResource("BoxMesh_foot")
 
-[node name="RightLeg" type="Node3D" parent="Rig"]
+[node name="RightLeg" type="Node3D" parent="Rig" unique_id=1385481246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.36, 0)
 
-[node name="Leg" type="MeshInstance3D" parent="Rig/RightLeg"]
+[node name="Leg" type="MeshInstance3D" parent="Rig/RightLeg" unique_id=422918542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
 mesh = SubResource("BoxMesh_leg")
 
-[node name="Foot" type="MeshInstance3D" parent="Rig/RightLeg"]
+[node name="Foot" type="MeshInstance3D" parent="Rig/RightLeg" unique_id=464283122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, -0.04)
 mesh = SubResource("BoxMesh_foot")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=542073146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("BoxShape3D_1")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=367342497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 
-[node name="SpringArm3D" type="SpringArm3D" parent="Head"]
+[node name="SpringArm3D" type="SpringArm3D" parent="Head" unique_id=307876050]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 0, 0.45, 0)
-collision_mask = 1
 spring_length = 3.5
 margin = 0.2
 
-[node name="Camera3D" type="Camera3D" parent="Head/SpringArm3D"]
+[node name="Camera3D" type="Camera3D" parent="Head/SpringArm3D" unique_id=1427477019]
 transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0, 0, 3.5)
 current = true
 fov = 70.0
 
-[node name="InkHands" parent="Head" instance=ExtResource("3_hands")]
+[node name="InkHands" parent="Head" unique_id=992026607 instance=ExtResource("3_hands")]
+visible = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": ExtResource("7_anims")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=128145100]
+libraries/ = ExtResource("7_anims")
 autoplay = &"idle"
 script = ExtResource("8_animator")
 
-[node name="Grapple" type="Node3D" parent="."]
+[node name="Grapple" type="Node3D" parent="." unique_id=939747018]
 script = ExtResource("9_grapple")
 web_splat = ExtResource("11_splat")
 
-[node name="Rope" type="MeshInstance3D" parent="Grapple"]
+[node name="Rope" type="MeshInstance3D" parent="Grapple" unique_id=1930001491]
 top_level = true
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_web")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=922858297]
 script = ExtResource("4_health")
 
+[connection signal="detached" from="Grapple" to="." method="_on_grapple_detached"]
 [connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
 [connection signal="died" from="Health" to="." method="_on_health_died"]
-[connection signal="detached" from="Grapple" to="." method="_on_grapple_detached"]
