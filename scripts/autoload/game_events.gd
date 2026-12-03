@@ -2,9 +2,9 @@ extends Node
 ## Global signal bus (autoload "GameEvents"). Lets prefabs talk to the HUD
 ## and menus without hard references between scenes.
 
-signal ammo_changed(in_magazine: int, reserve: int)
-signal reload_started(duration: float)
-signal reload_finished
+signal weapon_heat_changed(heat: float, overheated: bool)
+signal weapon_overheated
+signal weapon_cooled
 signal target_destroyed(points: int)
 signal enemy_killed(points: int)
 

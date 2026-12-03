@@ -47,6 +47,7 @@ cast_shadow = 0
 mesh = SubResource("SphereMesh_blob")
 
 [node name="Trail" type="CPUParticles3D" parent="."]
+emitting = false
 amount = 14
 lifetime = 0.3
 mesh = SubResource("SphereMesh_drop")

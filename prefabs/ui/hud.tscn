@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
 
@@ -7,6 +7,9 @@ bg_color = Color(0.1, 0.1, 0.1, 0.7)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
 bg_color = Color(0.85, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heat"]
+bg_color = Color(1, 0.8, 0.25, 1)
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_script")
@@ -50,7 +53,7 @@ offset_left = 12.0
 offset_top = 8.0
 offset_right = 600.0
 offset_bottom = 34.0
-text = "WASD move · Mouse look · LMB fire · R reload · Space jump · Esc menu"
+text = "WASD move · Mouse look · LMB fire · Space jump · Esc menu"
 
 [node name="ScoreLabel" type="Label" parent="."]
 anchors_preset = 1
@@ -65,35 +68,50 @@ theme_override_font_sizes/font_size = 24
 text = "Score: 0"
 horizontal_alignment = 2
 
-[node name="AmmoLabel" type="Label" parent="."]
+[node name="HeatBar" type="ProgressBar" parent="."]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -52.0
+offset_left = -272.0
+offset_top = -44.0
 offset_right = -12.0
-offset_bottom = -12.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 32
-text = "30 / 120"
-horizontal_alignment = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_heat")
+max_value = 1.0
+step = 0.0
+show_percentage = false
 
-[node name="ReloadLabel" type="Label" parent="."]
+[node name="HeatLabel" type="Label" parent="HeatBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HEAT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OverheatLabel" type="Label" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
+offset_left = -120.0
 offset_top = 24.0
-offset_right = 100.0
-offset_bottom = 50.0
+offset_right = 120.0
+offset_bottom = 54.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "RELOADING..."
+theme_override_colors/font_color = Color(1, 0.3, 0.15, 1)
+theme_override_font_sizes/font_size = 22
+text = "OVERHEATED"
 horizontal_alignment = 1
 
 [node name="HealthBar" type="ProgressBar" parent="."]

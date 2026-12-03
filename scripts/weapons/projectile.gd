@@ -26,8 +26,11 @@ func _ready() -> void:
 	get_tree().create_timer(lifetime, false).timeout.connect(queue_free)
 
 
+## Call after placing the projectile at the muzzle: the trail only starts
+## here so it doesn't leave droplets where the projectile was spawned.
 func launch(initial_velocity: Vector3) -> void:
 	linear_velocity = initial_velocity
+	trail.emitting = true
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:

@@ -1,0 +1,271 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/ink_hand.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/glove.tres" id="2_glove"]
+[ext_resource type="Material" path="res://materials/player.tres" id="3_cuff"]
+[ext_resource type="Material" path="res://materials/ink_blob.tres" id="4_blob"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cuff"]
+material = ExtResource("3_cuff")
+size = Vector3(0.11, 0.075, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_palm"]
+material = ExtResource("2_glove")
+size = Vector3(0.095, 0.035, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger1"]
+material = ExtResource("2_glove")
+size = Vector3(0.021, 0.024, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger2"]
+material = ExtResource("2_glove")
+size = Vector3(0.022, 0.025, 0.066)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger3"]
+material = ExtResource("2_glove")
+size = Vector3(0.022, 0.025, 0.072)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger4"]
+material = ExtResource("2_glove")
+size = Vector3(0.022, 0.025, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thumb"]
+material = ExtResource("2_glove")
+size = Vector3(0.025, 0.026, 0.055)
+
+[sub_resource type="SphereMesh" id="SphereMesh_blob"]
+material = ExtResource("4_blob")
+radius = 0.04
+height = 0.08
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sway/Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sway/Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sway/Wrist/Fingers:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sway/Wrist/Blob:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sway/Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.012, 0.006), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sway/Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.06, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sway/Wrist/Fingers:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.5, 0, 0), Vector3(0.58, 0, 0), Vector3(0.5, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sway/Wrist/Blob:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_throw"]
+resource_name = "throw"
+length = 0.24
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sway/Wrist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.11, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.02, 0.1, 0.1), Vector3(0, 0.03, -0.2), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sway/Wrist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.11, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.9, 0, -0.3), Vector3(-0.7, 0, 0.1), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sway/Wrist/Fingers:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.1, 0.18, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.5, 0, 0), Vector3(0.75, 0, 0), Vector3(-0.3, 0, 0), Vector3(-0.2, 0, 0), Vector3(0.5, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sway/Wrist/Blob:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.099, 0.1, 0.16, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.2, 0.8, 1.2), Vector3(1, 1, 1), Vector3(0.001, 0.001, 0.001), Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_release"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"idle": SubResource("Animation_idle"),
+&"throw": SubResource("Animation_throw")
+}
+
+[node name="InkHand" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Sway" type="Node3D" parent="."]
+
+[node name="Wrist" type="Node3D" parent="Sway"]
+
+[node name="Cuff" type="MeshInstance3D" parent="Sway/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+mesh = SubResource("BoxMesh_cuff")
+
+[node name="Palm" type="MeshInstance3D" parent="Sway/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+mesh = SubResource("BoxMesh_palm")
+
+[node name="Fingers" type="Node3D" parent="Sway/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 0.877583, -0.479426, 0, 0.479426, 0.877583, 0, 0.005, -0.1)
+
+[node name="Finger1" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036, 0, -0.0275)
+mesh = SubResource("BoxMesh_finger1")
+
+[node name="Finger2" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0, -0.033)
+mesh = SubResource("BoxMesh_finger2")
+
+[node name="Finger3" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0, -0.036)
+mesh = SubResource("BoxMesh_finger3")
+
+[node name="Finger4" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036, 0, -0.034)
+mesh = SubResource("BoxMesh_finger4")
+
+[node name="Thumb" type="Node3D" parent="Sway/Wrist"]
+transform = Transform3D(0.877583, 0, -0.479426, 0, 1, 0, 0.479426, 0, 0.877583, 0.045, 0.005, -0.03)
+
+[node name="ThumbMesh" type="MeshInstance3D" parent="Sway/Wrist/Thumb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+mesh = SubResource("BoxMesh_thumb")
+
+[node name="Blob" type="MeshInstance3D" parent="Sway/Wrist"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.065)
+cast_shadow = 0
+instance_shader_parameters/ink_color = Color(0.1, 0.55, 1, 1)
+mesh = SubResource("SphereMesh_blob")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1")
+}
+autoplay = &"idle"

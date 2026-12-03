@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## Player movement, mouse look, fire input, damage and stun.
-## Visuals, collision, camera rig, gun and Health are set up in
+## Visuals, collision, camera rig, throwing hands and Health are set up in
 ## prefabs/player/player.tscn (the Health signals are wired there too).
 
 @export_group("Movement")
@@ -17,19 +17,31 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0025
 @export_range(-89.0, 0.0) var min_pitch_deg: float = -75.0
 @export_range(0.0, 89.0) var max_pitch_deg: float = 60.0
-## Max distance the crosshair ray checks to find what the gun should aim at.
+## Max distance the crosshair ray checks to find what the hands should throw at.
 @export var aim_distance: float = 500.0
 ## Layers the crosshair ray can hit (1 world + 4 enemies).
 @export_flags_3d_physics var aim_mask: int = 1 | 8
 
+@export_group("Animation")
+## Horizontal speed at which the "run" animation plays at normal speed.
+@export var run_anim_reference_speed: float = 7.0
+## Below this horizontal speed the player counts as standing still.
+@export var run_threshold: float = 0.6
+## Cross-fade time between locomotion animations.
+@export var anim_blend: float = 0.15
+
 @onready var head: Node3D = $Head
+@onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var camera: Camera3D = $Head/SpringArm3D/Camera3D
-@onready var gun: Gun = $Head/GunMount/Gun
+@onready var hands: InkHands = $Head/InkHands
 @onready var health: Health = $Health
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _stun_left: float = 0.0
 var _spawn_transform: Transform3D
+var _anim_state: StringName = &"idle"
+var _was_on_floor: bool = true
+var _land_left: float = 0.0
 
 
 func _ready() -> void:
@@ -72,13 +84,42 @@ func _physics_process(delta: float) -> void:
 	velocity.x = lerpf(velocity.x, target.x, clampf(accel * delta, 0.0, 1.0))
 	velocity.z = lerpf(velocity.z, target.z, clampf(accel * delta, 0.0, 1.0))
 	move_and_slide()
+	_update_animation(delta)
 
 	if stunned:
 		return
-	if Input.is_action_just_pressed("reload"):
-		gun.reload()
 	if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		gun.try_fire(_get_aim_point())
+		hands.try_fire(_get_aim_point())
+
+
+## Picks the locomotion animation (idle / run / jump / fall / land) from the
+## body's movement. The animations themselves live in the prefab's
+## AnimationPlayer and also swing the hands via their "Sway" nodes.
+func _update_animation(delta: float) -> void:
+	var on_floor := is_on_floor()
+	var just_landed := on_floor and not _was_on_floor
+	_was_on_floor = on_floor
+	_land_left = maxf(_land_left - delta, 0.0)
+	var h_speed := Vector2(velocity.x, velocity.z).length()
+	var next: StringName = &"idle"
+	var speed := 1.0
+
+	if not on_floor:
+		next = &"jump" if velocity.y > 0.0 else &"fall"
+	elif just_landed:
+		next = &"land"
+		_land_left = anim.get_animation(&"land").length
+	elif _land_left > 0.0:
+		next = &"land"
+	elif h_speed > run_threshold:
+		next = &"run"
+		speed = clampf(h_speed / run_anim_reference_speed, 0.5, 1.6)
+
+	anim.speed_scale = speed
+	if next == _anim_state and not just_landed:
+		return
+	_anim_state = next
+	anim.play(next, 0.05 if next == &"land" else anim_blend)
 
 
 func is_stunned() -> bool:
@@ -114,8 +155,8 @@ func _emit_health() -> void:
 	GameEvents.player_health_changed.emit(health.current, health.max_health)
 
 
-## World point under the screen centre (crosshair), so shots from the
-## shoulder-mounted gun land where the player is looking.
+## World point under the screen centre (crosshair), so blobs thrown from
+## the hands land where the player is looking.
 func _get_aim_point() -> Vector3:
 	var from := camera.global_position
 	var to := from - camera.global_basis.z * aim_distance

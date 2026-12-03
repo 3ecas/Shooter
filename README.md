@@ -17,8 +17,7 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 |---|---|
 | W A S D | Move |
 | Mouse | Look |
-| Left click | Fire (hold for auto) |
-| R | Reload (also automatic when the magazine empties) |
+| Left click | Throw ink (hold to keep throwing, hands alternate). Each throw adds heat; at full heat your hands overheat and lock until they cool. They cool whenever you stop throwing |
 | Space | Jump |
 | Esc | Pause menu: Resume, Settings (mouse sensitivity), Quit |
 
@@ -29,8 +28,14 @@ scenes/levels/      Playable levels, built only from prefab instances
   map_zone.tscn       Main map: floor, boundary, buildings, obstacles, targets,
                       enemies, nav region, player, HUD, pause menu
 prefabs/            Reusable scenes ("prefabs") — drag into any level
-  player/player.tscn    Small cube player + camera rig (SpringArm) + gun mount + Health
-  weapons/gun.tscn      Gun mesh + Muzzle marker; references the projectile prefab
+  player/player.tscn    Small cube player with legs (Rig) + camera rig (SpringArm) + ink hands
+                        + Health; AnimationPlayer with idle / run / jump / fall / land,
+                        which also swings the hands through their "Sway" nodes
+  weapons/ink_hands.tscn  The player's weapon: right + left hand, alternating throws;
+                          references the projectile prefab
+  weapons/ink_hand.tscn   One gloved hand holding an ink blob; AnimationPlayer with
+                          "idle" and "throw" (release frame calls _release()); its
+                          "Sway" node is left for the player's run/jump arm swing
   weapons/projectile.tscn       Player ink blob, blue (hits world + enemies)
   weapons/enemy_projectile.tscn Enemy ink blob, pink (hits world + player)
   enemies/ranged_enemy.tscn  Hunts you over the navmesh, shoots when it has a clear line
@@ -43,14 +48,15 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
   effects/ink_splash.tscn  Droplets thrown off the surface on impact
   effects/ink_splat.tscn   Ink stain decal left on the surface (3 random shapes)
   effects/target_break.tscn  Target shatter particles
-  ui/hud.tscn           Crosshair, ammo, reload, score, health bar, stun, damage flash
+  ui/hud.tscn           Crosshair, heat bar, overheat warning, score, health bar, stun, damage flash
   ui/pause_menu.tscn    Esc menu: Resume / Settings (sensitivity slider) / Quit
 scripts/            Behaviour only, one script per prefab that needs logic
-  autoload/game_events.gd  Global signal bus (ammo, reload, score, player health/stun, pause)
+  autoload/game_events.gd  Global signal bus (weapon heat, score, player health/stun, pause)
   autoload/settings.gd  Player settings (mouse sensitivity), saved to user://settings.cfg
   components/health.gd  Reusable Health node: take_damage(), damaged/died signals
-  player/player.gd      Movement, mouse look, jump, fire/reload, stun, respawn on death
-  weapons/gun.gd        Fire rate, magazine/reserve ammo, reload
+  player/player.gd      Movement, mouse look, jump, fire, stun, respawn, picks locomotion animation
+  weapons/ink_hands.gd  Throw rate, alternating hands, heat per throw, cooldown, overheat lockout
+  weapons/ink_hand.gd   Plays the throw, reports the release point
   weapons/projectile.gd Ink blob: damage, ink colour, splash + stain on impact
   enemies/enemy.gd      Base enemy: idle -> chase (NavigationAgent3D) -> attack, hit flash, respawn
   enemies/ranged_enemy.gd  Line-of-sight check, aim spread, fire interval
@@ -69,9 +75,9 @@ textures/ink/       White ink-splat alpha textures, tinted per projectile
 ### Conventions
 
 - **Structure lives in scenes, not code.** Meshes, collision, node hierarchy and
-  references (e.g. which projectile a gun fires) are set in `.tscn` prefabs.
+  references (e.g. which projectile the hands throw) are set in `.tscn` prefabs.
   Scripts only add behaviour and expose tunables with `@export`, so you tweak
-  speed, fire rate, jump height etc. in the Inspector.
+  speed, throw rate, jump height etc. in the Inspector.
 - Environment prefabs have their origin at the **bottom centre**, so placing
   one at `y = 0` sits it on the floor (the floor's origin is its top surface).
 - Physics layers: `1 world`, `2 player`, `3 projectiles`, `4 enemies`. Player

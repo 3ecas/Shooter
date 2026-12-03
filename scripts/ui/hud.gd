@@ -3,9 +3,14 @@ extends CanvasLayer
 
 @export var damage_flash_alpha: float = 0.35
 @export var damage_flash_time: float = 0.3
+@export_group("Heat bar")
+@export var heat_cool_color: Color = Color(1.0, 0.8, 0.25)
+@export var heat_hot_color: Color = Color(1.0, 0.15, 0.1)
+## Blinks per second of the bar and label while overheated.
+@export var overheat_blink_rate: float = 6.0
 
-@onready var ammo_label: Label = $AmmoLabel
-@onready var reload_label: Label = $ReloadLabel
+@onready var heat_bar: ProgressBar = $HeatBar
+@onready var overheat_label: Label = $OverheatLabel
 @onready var score_label: Label = $ScoreLabel
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_label: Label = $HealthBar/HealthLabel
@@ -14,12 +19,13 @@ extends CanvasLayer
 
 var _score: int = 0
 var _flash_tween: Tween
+var _heat_fill: StyleBoxFlat
+var _overheated: bool = false
+var _blink_time: float = 0.0
 
 
 func _ready() -> void:
-	GameEvents.ammo_changed.connect(_on_ammo_changed)
-	GameEvents.reload_started.connect(func(_d): reload_label.visible = true)
-	GameEvents.reload_finished.connect(func(): reload_label.visible = false)
+	GameEvents.weapon_heat_changed.connect(_on_weapon_heat_changed)
 	GameEvents.target_destroyed.connect(_add_score)
 	GameEvents.enemy_killed.connect(_add_score)
 	GameEvents.player_health_changed.connect(_on_player_health_changed)
@@ -27,14 +33,33 @@ func _ready() -> void:
 	GameEvents.player_stunned.connect(func(_d): stun_label.visible = true)
 	GameEvents.player_stun_ended.connect(func(): stun_label.visible = false)
 	GameEvents.pause_changed.connect(func(paused): visible = not paused)
-	reload_label.visible = false
+	overheat_label.visible = false
+	# Own copy of the fill style so tinting it doesn't touch the prefab resource.
+	_heat_fill = heat_bar.get_theme_stylebox("fill").duplicate()
+	heat_bar.add_theme_stylebox_override("fill", _heat_fill)
 	stun_label.visible = false
 	damage_flash.modulate.a = 0.0
 	_update_score()
 
 
-func _on_ammo_changed(in_magazine: int, reserve: int) -> void:
-	ammo_label.text = "%d / %d" % [in_magazine, reserve]
+func _process(delta: float) -> void:
+	if not _overheated:
+		return
+	_blink_time += delta
+	var on := fmod(_blink_time * overheat_blink_rate, 1.0) < 0.5
+	heat_bar.modulate.a = 1.0 if on else 0.45
+	overheat_label.modulate.a = heat_bar.modulate.a
+
+
+func _on_weapon_heat_changed(heat: float, overheated: bool) -> void:
+	heat_bar.value = heat
+	_heat_fill.bg_color = heat_hot_color if overheated \
+		else heat_cool_color.lerp(heat_hot_color, heat)
+	if overheated != _overheated:
+		_overheated = overheated
+		_blink_time = 0.0
+		overheat_label.visible = overheated
+		heat_bar.modulate.a = 1.0
 
 
 func _on_player_health_changed(current: float, max_health: float) -> void:
