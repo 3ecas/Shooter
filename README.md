@@ -11,6 +11,12 @@ git clone https://github.com/3ecas/Shooter.git
 
 Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 
+## The game
+
+A 1v1 duel against an AI rival. You start on the blue pad at one end of the
+map, the rival on the pink pad at the other. Every kill wins a round and
+sends both of you back to your pads; first to 5 wins, then the match restarts.
+
 ## Controls
 
 | Input | Action |
@@ -18,7 +24,8 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 | W A S D | Move |
 | Mouse | Look |
 | Left click | Throw ink (hold to keep throwing, hands alternate). Each throw adds heat; at full heat your hands overheat and lock until they cool. They cool whenever you stop throwing |
-| Space | Jump |
+| Right click | Web. **Tap**: sticks to the wall/building under the crosshair and swings you on it (crosshair turns green when there's something to grab). **Hold**: reels you in, building speed; let go to fling yourself with it. Space or another tap lets go |
+| Space | Jump (lets go of the web while swinging) |
 | Esc | Pause menu: Resume, Settings (mouse sensitivity), Quit |
 
 ## Project layout
@@ -26,10 +33,11 @@ Open Godot → **Import** → pick `Shooter/project.godot` → **F5** to play.
 ```
 scenes/levels/      Playable levels, built only from prefab instances
   map_zone.tscn       Main map: floor, boundary, buildings, obstacles, targets,
-                      enemies, nav region, player, HUD, pause menu
+                      nav region, Duel (spawn pads, player, rival, duel manager),
+                      HUD, pause menu
 prefabs/            Reusable scenes ("prefabs") — drag into any level
   player/player.tscn    Small cube player with legs (Rig) + camera rig (SpringArm) + ink hands
-                        + Health; AnimationPlayer with idle / run / jump / fall / land,
+                        + Grapple (web, with its Rope line) + Health; AnimationPlayer with idle / run / jump / fall / land,
                         which also swings the hands through their "Sway" nodes
   weapons/ink_hands.tscn  The player's weapon: right + left hand, alternating throws;
                           references the projectile prefab
@@ -38,27 +46,40 @@ prefabs/            Reusable scenes ("prefabs") — drag into any level
                           "Sway" node is left for the player's run/jump arm swing
   weapons/projectile.tscn       Player ink blob, blue (hits world + enemies)
   weapons/enemy_projectile.tscn Enemy ink blob, pink (hits world + player)
-  enemies/ranged_enemy.tscn  Hunts you over the navmesh, shoots when it has a clear line
-  enemies/melee_enemy.tscn   Hunts you, swings a sword (AnimationPlayer "swing") that
+  enemies/rival.tscn    1v1 opponent: player-shaped body + ink hands (pink ink),
+                        same locomotion animations; in group "rival"
+  characters/locomotion_library.tres  idle / run / jump / fall / land animations,
+                        shared by the player and the rival
+  game/duel_manager.tscn  Keeps the duel score and resets rounds
+  enemies/ranged_enemy.tscn  (not in the duel map) Hunts you over the navmesh, shoots when it has a clear line
+  enemies/melee_enemy.tscn   (not in the duel map) Hunts you, swings a sword (AnimationPlayer "swing") that
                              damages, knocks back and stuns
   environment/          floor, boundary_wall, building_small/large/tall,
+                        building_tower (30 m) / building_skyscraper (42 m),
                         wall_low, crate, pillar, lighting (sky + sun),
                         target (shootable, has Health, respawns),
-                        nav_region (enemy navmesh, baked at start)
+                        nav_region (enemy navmesh, baked at start),
+                        spawn_pad_player / spawn_pad_rival (start markers)
   effects/ink_splash.tscn  Droplets thrown off the surface on impact
   effects/ink_splat.tscn   Ink stain decal left on the surface (3 random shapes)
   effects/target_break.tscn  Target shatter particles
-  ui/hud.tscn           Crosshair, heat bar, overheat warning, score, health bar, stun, damage flash
+  ui/hud.tscn           Crosshair, heat bar, overheat warning, duel score + win/lose banner, health bar, stun, damage flash,
+                        LensInk (ink splatters on the screen when you're hit, gone after 3 s)
   ui/pause_menu.tscn    Esc menu: Resume / Settings (sensitivity slider) / Quit
 scripts/            Behaviour only, one script per prefab that needs logic
-  autoload/game_events.gd  Global signal bus (weapon heat, score, player health/stun, pause)
+  autoload/game_events.gd  Global signal bus (weapon heat, duel score, player health/stun, pause)
   autoload/settings.gd  Player settings (mouse sensitivity), saved to user://settings.cfg
   components/health.gd  Reusable Health node: take_damage(), damaged/died signals
-  player/player.gd      Movement, mouse look, jump, fire, stun, respawn, picks locomotion animation
+  components/locomotion_animator.gd  Picks idle/run/jump/fall/land from the parent body's movement
+  game/duel_manager.gd  Round scoring, resets both fighters, win/lose, restart
+  player/player.gd      Movement, mouse look, jump, fire, stun, respawn; keeps swing momentum in the air
+  player/grapple.gd     Web grapple: aim check, tap = swing on a rope, hold = pull, release fling
   weapons/ink_hands.gd  Throw rate, alternating hands, heat per throw, cooldown, overheat lockout
   weapons/ink_hand.gd   Plays the throw, reports the release point
   weapons/projectile.gd Ink blob: damage, ink colour, splash + stain on impact
   enemies/enemy.gd      Base enemy: idle -> chase (NavigationAgent3D) -> attack, hit flash, respawn
+  enemies/rival.gd      Duel AI: hunts, strafes, keeps range, hops, throws in bursts
+                        (aim error, leading, heat limits are all tunable)
   enemies/ranged_enemy.gd  Line-of-sight check, aim spread, fire interval
   enemies/melee_enemy.gd   Sword swing, hit arc, damage, stun, knockback
   environment/target.gd Hit flash, break, respawn
@@ -66,8 +87,10 @@ scripts/            Behaviour only, one script per prefab that needs logic
   effects/one_shot_particles.gd  Play once, then free
   effects/ink_splat.gd  Places/tints the stain, fades it out, caps the stain count
   ui/hud.gd             Updates HUD from GameEvents
+  ui/lens_ink.gd        Splats ink on the screen on player_damaged, drips and fades it
   ui/pause_menu.gd      Pause/unpause, settings panel, quit
 materials/          Shared material resources
+  web.tres              White unshaded web line
   shaders/ink_blob.gdshader  Wobbling glossy liquid; colour is a per-instance uniform
 textures/ink/       White ink-splat alpha textures, tinted per projectile
 ```
@@ -84,8 +107,12 @@ textures/ink/       White ink-splat alpha textures, tinted per projectile
   bullets hit world + enemies, enemy bullets hit world + player, so nobody
   shoots themselves or their own side.
 - Enemies path over the navmesh baked from nodes in the `navmesh_source`
-  group (Floor, Boundary, Buildings, Obstacles in the map). Put new static
+  group (Floor, Boundary, Buildings, Obstacles, Targets in the map). Put new static
   geometry under one of those so enemies walk around it.
+- Start spots: the player and the rival respawn wherever their instances are
+  placed in the level (the spawn pads are just markers under them). Move
+  `Duel/Player` + `Duel/SpawnPadPlayer` or `Duel/Rival` + `Duel/SpawnPadRival`
+  together in `map_zone.tscn` to change them.
 - Anything with a child node named `Health` (using `components/health.gd`)
   can be damaged by projectiles.
 - Cross-scene communication goes through the `GameEvents` autoload signals

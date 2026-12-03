@@ -1,13 +1,19 @@
 class_name Player
 extends CharacterBody3D
 ## Player movement, mouse look, fire input, damage and stun.
-## Visuals, collision, camera rig, throwing hands and Health are set up in
+## Visuals, collision, camera rig, throwing hands, Health and the
+## LocomotionAnimator (legs/arm swing) are set up in
 ## prefabs/player/player.tscn (the Health signals are wired there too).
 
 @export_group("Movement")
 @export var move_speed: float = 7.0
 @export var acceleration: float = 12.0
 @export var air_control: float = 0.3
+## Steering acceleration while swinging or flying after a web, without
+## braking the momentum you built up.
+@export var swing_steer_accel: float = 10.0
+## Slows flying momentum a little each second (0 = keeps it forever).
+@export var air_momentum_drag: float = 0.15
 @export var jump_velocity: float = 5.0
 ## Multiplies the project's default gravity (lower = floatier jumps).
 @export var gravity_scale: float = 1.0
@@ -22,26 +28,17 @@ extends CharacterBody3D
 ## Layers the crosshair ray can hit (1 world + 4 enemies).
 @export_flags_3d_physics var aim_mask: int = 1 | 8
 
-@export_group("Animation")
-## Horizontal speed at which the "run" animation plays at normal speed.
-@export var run_anim_reference_speed: float = 7.0
-## Below this horizontal speed the player counts as standing still.
-@export var run_threshold: float = 0.6
-## Cross-fade time between locomotion animations.
-@export var anim_blend: float = 0.15
-
 @onready var head: Node3D = $Head
-@onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var camera: Camera3D = $Head/SpringArm3D/Camera3D
 @onready var hands: InkHands = $Head/InkHands
+@onready var grapple: Grapple = $Grapple
 @onready var health: Health = $Health
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _stun_left: float = 0.0
 var _spawn_transform: Transform3D
-var _anim_state: StringName = &"idle"
-var _was_on_floor: bool = true
-var _land_left: float = 0.0
+## True after letting go of a web until you land: air movement keeps speed.
+var _air_momentum: bool = false
 
 
 func _ready() -> void:
@@ -79,47 +76,27 @@ func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO if stunned \
 		else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	var accel := acceleration * (1.0 if is_on_floor() else air_control)
-	var target := dir * move_speed
-	velocity.x = lerpf(velocity.x, target.x, clampf(accel * delta, 0.0, 1.0))
-	velocity.z = lerpf(velocity.z, target.z, clampf(accel * delta, 0.0, 1.0))
+	if not is_on_floor() and (grapple.active or _air_momentum):
+		# Swinging / flying: steer, but don't brake towards walking speed.
+		velocity.x += dir.x * swing_steer_accel * delta
+		velocity.z += dir.z * swing_steer_accel * delta
+		var damp := 1.0 - air_momentum_drag * delta
+		velocity.x *= damp
+		velocity.z *= damp
+	else:
+		var accel := acceleration * (1.0 if is_on_floor() else air_control)
+		var target := dir * move_speed
+		velocity.x = lerpf(velocity.x, target.x, clampf(accel * delta, 0.0, 1.0))
+		velocity.z = lerpf(velocity.z, target.z, clampf(accel * delta, 0.0, 1.0))
+	grapple.physics_step(delta)
 	move_and_slide()
-	_update_animation(delta)
+	if is_on_floor() and not grapple.active:
+		_air_momentum = false
 
 	if stunned:
 		return
 	if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		hands.try_fire(_get_aim_point())
-
-
-## Picks the locomotion animation (idle / run / jump / fall / land) from the
-## body's movement. The animations themselves live in the prefab's
-## AnimationPlayer and also swing the hands via their "Sway" nodes.
-func _update_animation(delta: float) -> void:
-	var on_floor := is_on_floor()
-	var just_landed := on_floor and not _was_on_floor
-	_was_on_floor = on_floor
-	_land_left = maxf(_land_left - delta, 0.0)
-	var h_speed := Vector2(velocity.x, velocity.z).length()
-	var next: StringName = &"idle"
-	var speed := 1.0
-
-	if not on_floor:
-		next = &"jump" if velocity.y > 0.0 else &"fall"
-	elif just_landed:
-		next = &"land"
-		_land_left = anim.get_animation(&"land").length
-	elif _land_left > 0.0:
-		next = &"land"
-	elif h_speed > run_threshold:
-		next = &"run"
-		speed = clampf(h_speed / run_anim_reference_speed, 0.5, 1.6)
-
-	anim.speed_scale = speed
-	if next == _anim_state and not just_landed:
-		return
-	_anim_state = next
-	anim.play(next, 0.05 if next == &"land" else anim_blend)
 
 
 func is_stunned() -> bool:
@@ -136,6 +113,10 @@ func stun(duration: float, knockback: Vector3 = Vector3.ZERO) -> void:
 	GameEvents.player_stunned.emit(duration)
 
 
+func _on_grapple_detached() -> void:
+	_air_momentum = true
+
+
 func _on_health_damaged(_amount: float, _current: float) -> void:
 	_emit_health()
 	GameEvents.player_damaged.emit()
@@ -143,6 +124,13 @@ func _on_health_damaged(_amount: float, _current: float) -> void:
 
 func _on_health_died() -> void:
 	GameEvents.player_died.emit()
+	respawn()
+
+
+## Back to the starting spot with full health.
+func respawn() -> void:
+	grapple.release()
+	_air_momentum = false
 	global_transform = _spawn_transform
 	velocity = Vector3.ZERO
 	_stun_left = 0.0

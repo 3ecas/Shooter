@@ -1,6 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/lens_ink.gd" id="2_lens"]
+[ext_resource type="Texture2D" path="res://textures/ink/ink_splat_1.png" id="3_ink1"]
+[ext_resource type="Texture2D" path="res://textures/ink/ink_splat_2.png" id="4_ink2"]
+[ext_resource type="Texture2D" path="res://textures/ink/ink_splat_3.png" id="5_ink3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.1, 0.1, 0.1, 0.7)
@@ -22,6 +26,53 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.9, 0, 0, 1)
+
+[node name="LensInk" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_lens")
+textures = Array[Texture2D]([ExtResource("3_ink1"), ExtResource("4_ink2"), ExtResource("5_ink3")])
+
+[node name="Splat1" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Splat2" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Splat3" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Splat4" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Splat5" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Splat6" type="TextureRect" parent="LensInk"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Crosshair" type="Control" parent="."]
 layout_mode = 3
@@ -53,20 +104,51 @@ offset_left = 12.0
 offset_top = 8.0
 offset_right = 600.0
 offset_bottom = 34.0
-text = "WASD move · Mouse look · LMB fire · Space jump · Esc menu"
+text = "WASD move · Mouse look · LMB throw · RMB web (tap swing, hold pull) · Space jump · Esc menu"
 
 [node name="ScoreLabel" type="Label" parent="."]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -220.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
 offset_top = 8.0
-offset_right = -12.0
-offset_bottom = 40.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 24
-text = "Score: 0"
-horizontal_alignment = 2
+offset_right = 200.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "YOU 0  –  0 RIVAL"
+horizontal_alignment = 1
+
+[node name="RoundsLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 42.0
+offset_right = 200.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+text = "First to 5"
+horizontal_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "YOU WIN"
+horizontal_alignment = 1
 
 [node name="HeatBar" type="ProgressBar" parent="."]
 anchors_preset = 3

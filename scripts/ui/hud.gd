@@ -8,16 +8,22 @@ extends CanvasLayer
 @export var heat_hot_color: Color = Color(1.0, 0.15, 0.1)
 ## Blinks per second of the bar and label while overheated.
 @export var overheat_blink_rate: float = 6.0
+@export_group("Crosshair")
+@export var crosshair_color: Color = Color(1, 1, 1)
+## Crosshair colour when the web can stick to what you're aiming at.
+@export var crosshair_grapple_color: Color = Color(0.4, 1.0, 0.55)
 
 @onready var heat_bar: ProgressBar = $HeatBar
 @onready var overheat_label: Label = $OverheatLabel
 @onready var score_label: Label = $ScoreLabel
+@onready var rounds_label: Label = $RoundsLabel
+@onready var result_label: Label = $ResultLabel
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_label: Label = $HealthBar/HealthLabel
 @onready var stun_label: Label = $StunLabel
 @onready var damage_flash: ColorRect = $DamageFlash
+@onready var crosshair: Control = $Crosshair
 
-var _score: int = 0
 var _flash_tween: Tween
 var _heat_fill: StyleBoxFlat
 var _overheated: bool = false
@@ -26,20 +32,21 @@ var _blink_time: float = 0.0
 
 func _ready() -> void:
 	GameEvents.weapon_heat_changed.connect(_on_weapon_heat_changed)
-	GameEvents.target_destroyed.connect(_add_score)
-	GameEvents.enemy_killed.connect(_add_score)
+	GameEvents.duel_score_changed.connect(_on_duel_score_changed)
+	GameEvents.duel_finished.connect(_on_duel_finished)
 	GameEvents.player_health_changed.connect(_on_player_health_changed)
 	GameEvents.player_damaged.connect(_on_player_damaged)
 	GameEvents.player_stunned.connect(func(_d): stun_label.visible = true)
 	GameEvents.player_stun_ended.connect(func(): stun_label.visible = false)
 	GameEvents.pause_changed.connect(func(paused): visible = not paused)
+	GameEvents.grapple_target_changed.connect(_on_grapple_target_changed)
 	overheat_label.visible = false
 	# Own copy of the fill style so tinting it doesn't touch the prefab resource.
 	_heat_fill = heat_bar.get_theme_stylebox("fill").duplicate()
 	heat_bar.add_theme_stylebox_override("fill", _heat_fill)
 	stun_label.visible = false
 	damage_flash.modulate.a = 0.0
-	_update_score()
+	result_label.visible = false
 
 
 func _process(delta: float) -> void:
@@ -62,6 +69,11 @@ func _on_weapon_heat_changed(heat: float, overheated: bool) -> void:
 		heat_bar.modulate.a = 1.0
 
 
+func _on_grapple_target_changed(can_grab: bool) -> void:
+	crosshair.modulate = crosshair_grapple_color if can_grab else crosshair_color
+	crosshair.scale = Vector2.ONE * (1.4 if can_grab else 1.0)
+
+
 func _on_player_health_changed(current: float, max_health: float) -> void:
 	health_bar.max_value = max_health
 	health_bar.value = current
@@ -76,10 +88,13 @@ func _on_player_damaged() -> void:
 	_flash_tween.tween_property(damage_flash, "modulate:a", 0.0, damage_flash_time)
 
 
-func _add_score(points: int) -> void:
-	_score += points
-	_update_score()
+func _on_duel_score_changed(player_score: int, rival_score: int, rounds_to_win: int) -> void:
+	score_label.text = "YOU %d  –  %d RIVAL" % [player_score, rival_score]
+	rounds_label.text = "First to %d" % rounds_to_win
 
 
-func _update_score() -> void:
-	score_label.text = "Score: %d" % _score
+func _on_duel_finished(player_won: bool) -> void:
+	result_label.text = "YOU WIN" if player_won else "YOU LOSE"
+	result_label.add_theme_color_override(&"font_color",
+		Color(0.3, 0.75, 1.0) if player_won else Color(1.0, 0.3, 0.45))
+	result_label.visible = true

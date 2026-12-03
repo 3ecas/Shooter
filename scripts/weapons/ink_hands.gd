@@ -11,6 +11,12 @@ extends Node3D
 @export var projectile_speed: float = 45.0
 ## Throws per second while the fire button is held (alternating hands).
 @export var fire_rate: float = 8.0
+## Colour of the blobs held in the palms (match the projectile's ink_color).
+@export var ink_color: Color = Color(0.1, 0.55, 1.0)
+## Overrides the sleeve cuff colour; leave empty to keep the hand prefab's.
+@export var cuff_material: Material
+## Send heat to the HUD. Only the player's hands should; off for the rival.
+@export var report_heat: bool = true
 
 @export_group("Heat")
 ## Heat added per throw (heat runs from 0 to 1).
@@ -36,6 +42,11 @@ var _aim_point: Vector3
 
 
 func _ready() -> void:
+	right_hand.set_ink_color(ink_color)
+	left_hand.set_ink_color(ink_color)
+	if cuff_material:
+		right_hand.set_cuff_material(cuff_material)
+		left_hand.set_cuff_material(cuff_material)
 	# Deferred so the HUD (later in the tree) is connected before the first update.
 	_emit_heat.call_deferred()
 
@@ -97,4 +108,5 @@ func _spawn_projectile(from: Vector3) -> void:
 
 
 func _emit_heat() -> void:
-	GameEvents.weapon_heat_changed.emit(heat, overheated)
+	if report_heat:
+		GameEvents.weapon_heat_changed.emit(heat, overheated)

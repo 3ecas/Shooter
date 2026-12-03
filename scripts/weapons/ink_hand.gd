@@ -11,6 +11,7 @@ signal released
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var blob: Node3D = $Sway/Wrist/Blob
+@onready var cuff: MeshInstance3D = $Sway/Wrist/Cuff
 
 
 func is_throwing() -> bool:
@@ -25,6 +26,16 @@ func throw() -> void:
 ## Where the projectile should start: the blob held in the palm.
 func release_point() -> Vector3:
 	return blob.global_position
+
+
+## Tints the blob held in the palm.
+func set_ink_color(color: Color) -> void:
+	blob.set_instance_shader_parameter(&"ink_color", color)
+
+
+## Recolours the sleeve cuff (e.g. the rival's team colour).
+func set_cuff_material(material: Material) -> void:
+	cuff.material_override = material
 
 
 func _release() -> void:

@@ -88,6 +88,7 @@ script = ExtResource("1_script")
 move_speed = 5.0
 attack_range = 1.8
 points = 40
+flash_mesh = NodePath("Body")
 hit_flash_material = ExtResource("5_flash")
 break_effect = ExtResource("6_break")
 

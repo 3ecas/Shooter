@@ -25,12 +25,13 @@ enum State { IDLE, CHASE, ATTACK }
 @export var points: int = 25
 
 @export_group("Feedback")
+## Mesh that flashes when hit and marks where the break effect spawns.
+@export var flash_mesh: MeshInstance3D
 @export var hit_flash_material: Material
 @export var hit_flash_time: float = 0.08
 @export var break_effect: PackedScene
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var body_mesh: MeshInstance3D = $Body
 @onready var health: Health = $Health
 @onready var respawn_timer: Timer = $RespawnTimer
 
@@ -66,6 +67,7 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			_face(player.global_position - global_position, delta)
 			_attack(delta)
+			move_dir = _attack_move_direction(delta)
 
 	var target := move_dir * move_speed
 	var t := clampf(acceleration * delta, 0.0, 1.0)
@@ -126,6 +128,11 @@ func _attack(_delta: float) -> void:
 	pass
 
 
+## Where to move while attacking (default: stand still).
+func _attack_move_direction(_delta: float) -> Vector3:
+	return Vector3.ZERO
+
+
 ## While true the enemy stays in ATTACK (e.g. mid sword swing).
 func _is_busy() -> bool:
 	return false
@@ -142,12 +149,12 @@ func _on_damaged(_amount: float, _current: float) -> void:
 	# Getting shot always makes the enemy come for you.
 	if state == State.IDLE:
 		state = State.CHASE
-	if hit_flash_material == null:
+	if hit_flash_material == null or flash_mesh == null:
 		return
-	body_mesh.material_override = hit_flash_material
+	flash_mesh.material_override = hit_flash_material
 	await get_tree().create_timer(hit_flash_time).timeout
-	if is_instance_valid(body_mesh):
-		body_mesh.material_override = null
+	if is_instance_valid(flash_mesh):
+		flash_mesh.material_override = null
 
 
 func _on_died() -> void:
@@ -155,13 +162,19 @@ func _on_died() -> void:
 	if break_effect:
 		var fx: Node3D = break_effect.instantiate()
 		get_tree().current_scene.add_child(fx)
-		fx.global_position = body_mesh.global_position
+		fx.global_position = flash_mesh.global_position if flash_mesh else global_position
 	_reset_attack()
 	_set_active(false)
 	respawn_timer.start()
 
 
 func _on_respawn_timer_timeout() -> void:
+	respawn()
+
+
+## Back to the starting spot with full health, active again.
+func respawn() -> void:
+	respawn_timer.stop()
 	global_transform = _spawn_transform
 	velocity = Vector3.ZERO
 	state = State.IDLE

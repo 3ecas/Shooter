@@ -1,6 +1,6 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3 uid="uid://cea8ugey2d3uo"]
 
-[ext_resource type="Script" path="res://scripts/weapons/ink_hand.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b07ixtcajgaoi" path="res://scripts/weapons/ink_hand.gd" id="1_script"]
 [ext_resource type="Material" path="res://materials/glove.tres" id="2_glove"]
 [ext_resource type="Material" path="res://materials/player.tres" id="3_cuff"]
 [ext_resource type="Material" path="res://materials/ink_blob.tres" id="4_blob"]
@@ -217,55 +217,53 @@ _data = {
 &"throw": SubResource("Animation_throw")
 }
 
-[node name="InkHand" type="Node3D"]
+[node name="InkHand" type="Node3D" unique_id=2040632545]
 script = ExtResource("1_script")
 
-[node name="Sway" type="Node3D" parent="."]
+[node name="Sway" type="Node3D" parent="." unique_id=1664194793]
 
-[node name="Wrist" type="Node3D" parent="Sway"]
+[node name="Wrist" type="Node3D" parent="Sway" unique_id=1344225080]
 
-[node name="Cuff" type="MeshInstance3D" parent="Sway/Wrist"]
+[node name="Cuff" type="MeshInstance3D" parent="Sway/Wrist" unique_id=1851415979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
 mesh = SubResource("BoxMesh_cuff")
 
-[node name="Palm" type="MeshInstance3D" parent="Sway/Wrist"]
+[node name="Palm" type="MeshInstance3D" parent="Sway/Wrist" unique_id=1395910930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
 mesh = SubResource("BoxMesh_palm")
 
-[node name="Fingers" type="Node3D" parent="Sway/Wrist"]
-transform = Transform3D(1, 0, 0, 0, 0.877583, -0.479426, 0, 0.479426, 0.877583, 0, 0.005, -0.1)
+[node name="Fingers" type="Node3D" parent="Sway/Wrist" unique_id=1953059096]
+transform = Transform3D(1, 0, 0, 0, 0.8775831, -0.47942585, 0, 0.47942585, 0.8775831, 0, 0.005, -0.1)
 
-[node name="Finger1" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+[node name="Finger1" type="MeshInstance3D" parent="Sway/Wrist/Fingers" unique_id=1320511485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036, 0, -0.0275)
 mesh = SubResource("BoxMesh_finger1")
 
-[node name="Finger2" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+[node name="Finger2" type="MeshInstance3D" parent="Sway/Wrist/Fingers" unique_id=1355148330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, 0, -0.033)
 mesh = SubResource("BoxMesh_finger2")
 
-[node name="Finger3" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+[node name="Finger3" type="MeshInstance3D" parent="Sway/Wrist/Fingers" unique_id=1943896309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0, -0.036)
 mesh = SubResource("BoxMesh_finger3")
 
-[node name="Finger4" type="MeshInstance3D" parent="Sway/Wrist/Fingers"]
+[node name="Finger4" type="MeshInstance3D" parent="Sway/Wrist/Fingers" unique_id=657178161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036, 0, -0.034)
 mesh = SubResource("BoxMesh_finger4")
 
-[node name="Thumb" type="Node3D" parent="Sway/Wrist"]
+[node name="Thumb" type="Node3D" parent="Sway/Wrist" unique_id=1169876735]
 transform = Transform3D(0.877583, 0, -0.479426, 0, 1, 0, 0.479426, 0, 0.877583, 0.045, 0.005, -0.03)
 
-[node name="ThumbMesh" type="MeshInstance3D" parent="Sway/Wrist/Thumb"]
+[node name="ThumbMesh" type="MeshInstance3D" parent="Sway/Wrist/Thumb" unique_id=429384473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
 mesh = SubResource("BoxMesh_thumb")
 
-[node name="Blob" type="MeshInstance3D" parent="Sway/Wrist"]
+[node name="Blob" type="MeshInstance3D" parent="Sway/Wrist" unique_id=17913648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.065)
 cast_shadow = 0
 instance_shader_parameters/ink_color = Color(0.1, 0.55, 1, 1)
 mesh = SubResource("SphereMesh_blob")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_1")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=181378904]
+libraries/ = SubResource("AnimationLibrary_1")
 autoplay = &"idle"

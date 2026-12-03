@@ -15,3 +15,8 @@ signal player_stunned(duration: float)
 signal player_stun_ended
 
 signal pause_changed(paused: bool)
+signal grapple_target_changed(can_grab: bool)
+
+signal rival_defeated
+signal duel_score_changed(player_score: int, rival_score: int, rounds_to_win: int)
+signal duel_finished(player_won: bool)

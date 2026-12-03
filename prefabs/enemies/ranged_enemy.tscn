@@ -34,6 +34,7 @@ projectile_scene = ExtResource("7_proj")
 move_speed = 3.5
 attack_range = 16.0
 points = 30
+flash_mesh = NodePath("Body")
 hit_flash_material = ExtResource("5_flash")
 break_effect = ExtResource("6_break")
 
