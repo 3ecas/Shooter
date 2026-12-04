@@ -18,7 +18,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0652282, 0)
 ocean = NodePath("../Ocean")
 
 [node name="Sailboat" parent="." unique_id=1430082260 node_paths=PackedStringArray("ocean") instance=ExtResource("3_raft")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4534489, 0)
 ocean = NodePath("../Ocean")
 
 [node name="Player" parent="." unique_id=92934314 instance=ExtResource("4_player")]
