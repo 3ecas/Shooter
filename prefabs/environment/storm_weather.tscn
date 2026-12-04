@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/environment/weather.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/wind.tscn" id="2_wind"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.22, 0.45, 0.85, 1)
@@ -32,16 +33,17 @@ gravity = Vector3(0, -9.8, 0)
 [sub_resource type="StandardMaterial3D" id="Rain_mat"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(0.75, 0.8, 0.88, 0.35)
+albedo_color = Color(0.75, 0.8, 0.88, 0.2)
 billboard_mode = 2
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="Rain_mesh"]
 material = SubResource("Rain_mat")
-size = Vector2(0.025, 0.7)
+size = Vector2(0.018, 0.55)
 
-[node name="StormWeather" type="Node3D"]
+[node name="StormWeather" type="Node3D" node_paths=PackedStringArray("wind")]
 script = ExtResource("1_script")
+wind = NodePath("Wind")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env_1")
@@ -58,10 +60,12 @@ light_energy = 0.0
 
 [node name="Rain" type="GPUParticles3D" parent="."]
 emitting = false
-amount = 6000
+amount = 3000
 lifetime = 1.3
 preprocess = 1.0
 visibility_aabb = AABB(-25, -45, -25, 50, 52, 50)
 local_coords = true
 process_material = SubResource("Rain_process")
 draw_pass_1 = SubResource("Rain_mesh")
+
+[node name="Wind" parent="." instance=ExtResource("2_wind")]

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/wind.gd" id="1_r"]
+
+
+
+[node name="Wind" type="Node3D"]
+script = ExtResource("1_r")

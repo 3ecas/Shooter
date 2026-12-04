@@ -5,6 +5,9 @@ extends CharacterBody3D
 ## LocomotionAnimator (legs/arm swing) are set up in
 ## prefabs/player/player.tscn (the Health signals are wired there too).
 
+## Left the ground with a jump (the Rig may roll).
+signal jumped
+
 ## Team group the player joins (bots of the other team hunt it).
 @export var team: StringName = &"team_blue"
 
@@ -17,9 +20,12 @@ extends CharacterBody3D
 @export var swing_steer_accel: float = 10.0
 ## Slows flying momentum a little each second (0 = keeps it forever).
 @export var air_momentum_drag: float = 0.15
-@export var jump_velocity: float = 5.0
-## Multiplies the project's default gravity (lower = floatier jumps).
-@export var gravity_scale: float = 1.0
+## Take-off speed; with gravity_scale 2 this clears about 1.1 m.
+@export var jump_velocity: float = 6.6
+## Multiplies the project's default gravity (9.8). The character is small,
+## so 2x makes jumps and falls feel as heavy as a real person's (lower =
+## floatier).
+@export var gravity_scale: float = 2.0
 
 @export_group("Look")
 ## Base sensitivity; the in-game Settings slider multiplies this.
@@ -36,6 +42,8 @@ extends CharacterBody3D
 @onready var hands: InkHands = $Head/InkHands
 @onready var grapple: Grapple = $Grapple
 @onready var health: Health = $Health
+## Takes over movement in the sea (missing on characters that can't swim).
+@onready var swim: Swim = get_node_or_null(^"Swim") as Swim
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _stun_left: float = 0.0
@@ -45,6 +53,8 @@ var _air_momentum: bool = false
 ## Set while steering something (e.g. a RaftHelm): no walking, looking or
 ## firing; whoever seated the player moves them.
 var _seated: bool = false
+## While seated: keep the shoulder camera and mouse look.
+var _seated_view: bool = false
 
 
 func _ready() -> void:
@@ -55,7 +65,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _seated:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+			and (not _seated or _seated_view):
 		var sens := mouse_sensitivity * Settings.mouse_sensitivity
 		rotate_y(-event.relative.x * sens)
 		head.rotation.x = clampf(
@@ -77,10 +88,14 @@ func _physics_process(delta: float) -> void:
 		if _stun_left == 0.0:
 			GameEvents.player_stun_ended.emit()
 
+	if swim and not stunned and swim.physics_step(delta):
+		return
+
 	if not is_on_floor():
 		velocity.y -= _gravity * gravity_scale * delta
 	elif Input.is_action_just_pressed("jump") and not stunned:
 		velocity.y = jump_velocity
+		jumped.emit()
 
 	var input := Vector2.ZERO if stunned \
 		else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -108,13 +123,16 @@ func _physics_process(delta: float) -> void:
 		hands.try_fire(_get_aim_point())
 
 
-## Hands control to something the player steers: walking, mouse look and
-## firing stop, and the player's camera is switched off until stand_up().
-func sit() -> void:
+## Hands control to something the player operates (a BoatStation): walking
+## and firing stop until stand_up(). With keep_view the shoulder camera and
+## mouse look stay on; otherwise the camera is switched off (the station
+## shows its own).
+func sit(keep_view: bool = false) -> void:
 	_seated = true
+	_seated_view = keep_view
 	grapple.release()
 	velocity = Vector3.ZERO
-	camera.current = false
+	camera.current = keep_view
 
 
 ## Back to walking, with the shoulder camera.

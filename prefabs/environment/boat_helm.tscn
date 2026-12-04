@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/boat_helm.gd" id="1_r"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="2_r"]
+[ext_resource type="Material" path="res://materials/boat_metal.tres" id="3_r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.8, 2, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("3_r")
+size = Vector3(0.14, 0.7, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_r")
+size = Vector3(0.07, 0.07, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("3_r")
+size = Vector3(0.1, 0.1, 0.16)
+
+[node name="Helm" type="Node3D"]
+script = ExtResource("1_r")
+keep_player_view = false
+prompt_text = "E - steer (A/D)"
+
+[node name="RudderHead" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.15)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Tiller" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.15)
+
+[node name="Stick" type="MeshInstance3D" parent="Tiller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Grip" type="MeshInstance3D" parent="Tiller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.08)
+mesh = SubResource("BoxMesh_4")
+
+[node name="DriveCamera" type="Camera3D" parent="."]
+top_level = true
+fov = 70.0
+far = 6000.0
+
+[node name="Seat" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75)
+
+[node name="InteractZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.55)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "E"
+font_size = 56
+outline_size = 14
+
+[connection signal="body_entered" from="InteractZone" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="InteractZone" to="." method="_on_body_exited"]

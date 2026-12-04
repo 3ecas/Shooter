@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b1v8t3iwlrteg"]
+
+[ext_resource type="PackedScene" path="res://prefabs/environment/storm_weather.tscn" id="1_weather"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/ocean.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/sailboat.tscn" id="3_raft"]
+[ext_resource type="PackedScene" path="res://prefabs/player/sailor.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://prefabs/game/raft_test.tscn" id="5_test"]
+[ext_resource type="PackedScene" path="res://prefabs/ui/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/island_one_palm.tscn" id="7_island1"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/island_three_palms.tscn" id="8_island3"]
+
+[node name="Node3D" type="Node3D" unique_id=1574385879]
+
+[node name="Ocean" parent="." unique_id=939461781 instance=ExtResource("2_ocean")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0652282, 0)
+
+[node name="StormWeather" parent="." unique_id=370117985 node_paths=PackedStringArray("ocean") instance=ExtResource("1_weather")]
+ocean = NodePath("../Ocean")
+
+[node name="Sailboat" parent="." unique_id=1430082260 node_paths=PackedStringArray("ocean") instance=ExtResource("3_raft")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+ocean = NodePath("../Ocean")
+
+[node name="Player" parent="." unique_id=92934314 instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, -7.5)
+
+[node name="RaftTest" parent="." unique_id=448937280 node_paths=PackedStringArray("ocean", "weather", "boat", "player") instance=ExtResource("5_test")]
+ocean = NodePath("../Ocean")
+weather = NodePath("../StormWeather")
+boat = NodePath("../Sailboat")
+player = NodePath("../Player")
+
+[node name="IslandOnePalm" parent="." unique_id=1816391888 instance=ExtResource("7_island1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, -2.0652282, -120)
+
+[node name="IslandThreePalms" parent="." unique_id=1057760390 instance=ExtResource("8_island3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, -2.0652282, 75)
+
+[node name="PauseMenu" parent="." unique_id=917189196 instance=ExtResource("6_pause")]

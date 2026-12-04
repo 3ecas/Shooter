@@ -1,0 +1,926 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/buoyancy.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/environment/sail.gd" id="2_r"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="3_r"]
+[ext_resource type="Material" path="res://materials/raft.tres" id="4_r"]
+[ext_resource type="Material" path="res://materials/boat_metal.tres" id="5_r"]
+[ext_resource type="Material" path="res://materials/sail_cloth.tres" id="6_r"]
+[ext_resource type="Material" path="res://materials/rigging.tres" id="7_r"]
+[ext_resource type="Material" path="res://materials/vane.tres" id="8_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/boat_helm.tscn" id="9_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/sail_winch.tscn" id="10_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/sail_sheet.tscn" id="11_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/torch.tscn" id="12_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/boarding_ladder.tscn" id="13_r"]
+[ext_resource type="PackedScene" path="res://prefabs/environment/anchor_windlass.tscn" id="14_r"]
+[ext_resource type="Script" path="res://scripts/environment/water_mask.gd" id="15_r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("4_r")
+size = Vector3(11.5, 0.4, 24.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(11.5, 0.4, 24.55)
+
+[sub_resource type="PrismMesh" id="PrismMesh_3"]
+material = ExtResource("4_r")
+size = Vector3(11.500, 9.700, 0.400)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4"]
+points = PackedVector3Array(-5.750, -2.200, -10.100, 5.750, -2.200, -10.100, 0.000, -2.200, -19.400, -5.750, -1.800, -10.100, 5.750, -1.800, -10.100, 0.000, -1.800, -19.400)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 5.0, 24.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.3, 5.0, 24.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 1.3, 8.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(0.3, 1.3, 8.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 5.0, 11.803)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(0.3, 5.0, 11.803)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 5.0, 24.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(0.3, 5.0, 24.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 1.3, 8.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(0.3, 1.3, 8.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+material = ExtResource("3_r")
+size = Vector3(0.3, 5.0, 11.803)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(0.3, 5.0, 11.803)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+material = ExtResource("3_r")
+size = Vector3(12.1, 6.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(12.1, 6.3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+material = ExtResource("5_r")
+size = Vector3(0.5, 2.2, 16.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("5_r")
+size = Vector3(0.3, 2.8, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+material = ExtResource("4_r")
+size = Vector3(11.5, 0.12, 9.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+size = Vector3(11.5, 0.12, 9.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+material = ExtResource("4_r")
+size = Vector3(11.5, 0.12, 3.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(11.5, 0.12, 3.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+material = ExtResource("4_r")
+size = Vector3(1.35, 0.12, 3.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(1.35, 0.12, 3.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+material = ExtResource("4_r")
+size = Vector3(8.35, 0.12, 3.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(8.35, 0.12, 3.9)
+
+[sub_resource type="PrismMesh" id="PrismMesh_29"]
+material = ExtResource("4_r")
+size = Vector3(11.500, 9.700, 0.120)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_30"]
+points = PackedVector3Array(-5.750, 1.380, -10.100, 5.750, 1.380, -10.100, 0.000, 1.380, -19.400, -5.750, 1.500, -10.100, 5.750, 1.500, -10.100, 0.000, 1.500, -19.400)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+material = ExtResource("3_r")
+size = Vector3(0.12, 0.4, 4.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32"]
+size = Vector3(0.12, 0.4, 4.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+material = ExtResource("3_r")
+size = Vector3(0.12, 0.4, 4.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_34"]
+size = Vector3(0.12, 0.4, 4.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+material = ExtResource("3_r")
+size = Vector3(2.04, 0.4, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36"]
+size = Vector3(2.04, 0.4, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 3.15, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 2.85, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 2.55, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 2.25, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.95, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.65, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.35, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.05, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.75, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.45, 0.355)
+
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.15, 0.355)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48"]
+size = Vector3(1.8000000000000003, 0.12, 5.10881590977792)
+
+[sub_resource type="BoxMesh" id="BoxMesh_49"]
+material = ExtResource("4_r")
+size = Vector3(11.5, 0.12, 8.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50"]
+size = Vector3(11.5, 0.12, 8.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51"]
+material = ExtResource("3_r")
+size = Vector3(1.35, 1.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52"]
+size = Vector3(1.35, 1.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_53"]
+material = ExtResource("3_r")
+size = Vector3(5.2, 1.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_54"]
+size = Vector3(5.2, 1.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_55"]
+material = ExtResource("3_r")
+size = Vector3(1.35, 1.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56"]
+size = Vector3(1.35, 1.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.14, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_58"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.42, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_59"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.7, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.98, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_61"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.26, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62"]
+size = Vector3(1.8000000000000003, 0.12, 2.3600847442411896)
+
+[sub_resource type="BoxMesh" id="BoxMesh_63"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.14, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_64"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.42, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.7, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_66"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 0.98, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_67"]
+material = ExtResource("3_r")
+size = Vector3(1.8, 1.26, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_68"]
+size = Vector3(1.8000000000000003, 0.12, 2.3600847442411896)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_69"]
+material = ExtResource("3_r")
+top_radius = 0.2
+bottom_radius = 0.34
+height = 31.0
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_70"]
+height = 31.0
+radius = 0.36
+
+[sub_resource type="BoxMesh" id="BoxMesh_71"]
+material = ExtResource("5_r")
+size = Vector3(1.0, 0.2, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_72"]
+material = ExtResource("5_r")
+size = Vector3(0.9, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_73"]
+material = ExtResource("3_r")
+size = Vector3(6.6, 0.18, 0.18)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_74"]
+material = ExtResource("7_r")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_75"]
+material = ExtResource("3_r")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 13.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_76"]
+material = ExtResource("6_r")
+left_to_right = 0.0
+size = Vector3(13.0, 19.5, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_77"]
+material = ExtResource("6_r")
+left_to_right = 0.0
+size = Vector3(11.0, 21.5, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_78"]
+material = ExtResource("3_r")
+top_radius = 0.04
+bottom_radius = 0.06
+height = 3.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_79"]
+material = ExtResource("8_r")
+size = Vector3(0.03, 0.5, 1.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_80"]
+material = ExtResource("5_r")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 1.8
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_81"]
+material = ExtResource("5_r")
+size = Vector3(1.1, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82"]
+material = ExtResource("5_r")
+size = Vector3(0.08, 0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_83"]
+material = ExtResource("5_r")
+size = Vector3(0.8, 0.14, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84"]
+material = ExtResource("5_r")
+size = Vector3(0.24, 0.32, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85"]
+material = ExtResource("5_r")
+size = Vector3(0.8, 0.14, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_86"]
+material = ExtResource("5_r")
+size = Vector3(0.24, 0.32, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87"]
+material = ExtResource("5_r")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.0
+radial_segments = 5
+rings = 1
+
+[node name="Sailboat" type="RigidBody3D"]
+collision_mask = 1
+mass = 24300.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -1.6, 0)
+can_sleep = false
+angular_damp = 0.8
+script = ExtResource("1_r")
+water_drag = 0.8
+keel_drag = 7.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 2.175)
+mesh = SubResource("BoxMesh_1")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 2.175)
+shape = SubResource("BoxShape3D_2")
+
+[node name="BowFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6.12323e-17, 1, 0, -1, 6.12323e-17, 0, -2, -14.95)
+mesh = SubResource("PrismMesh_3")
+
+[node name="BowFloorCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_4")
+
+[node name="PortSide" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0.1, 2.325)
+mesh = SubResource("BoxMesh_5")
+
+[node name="PortSideCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0.1, 2.325)
+shape = SubResource("BoxShape3D_6")
+
+[node name="PortSternRail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 3.25, 10.325)
+mesh = SubResource("BoxMesh_7")
+
+[node name="PortSternRailCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 3.25, 10.325)
+shape = SubResource("BoxShape3D_8")
+
+[node name="PortBow" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.854369, 0, 0.519667, 0, 1, 0, -0.519667, 0, -0.854369, -2.95, 0.1, -14.95)
+mesh = SubResource("BoxMesh_9")
+
+[node name="PortBowCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.854369, 0, 0.519667, 0, 1, 0, -0.519667, 0, -0.854369, -2.95, 0.1, -14.95)
+shape = SubResource("BoxShape3D_10")
+
+[node name="StarboardSide" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0.1, 2.325)
+mesh = SubResource("BoxMesh_11")
+
+[node name="StarboardSideCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0.1, 2.325)
+shape = SubResource("BoxShape3D_12")
+
+[node name="StarboardSternRail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 3.25, 10.325)
+mesh = SubResource("BoxMesh_13")
+
+[node name="StarboardSternRailCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 3.25, 10.325)
+shape = SubResource("BoxShape3D_14")
+
+[node name="StarboardBow" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.854369, 0, -0.519667, 0, 1, 0, 0.519667, 0, -0.854369, 2.95, 0.1, -14.95)
+mesh = SubResource("BoxMesh_15")
+
+[node name="StarboardBowCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.854369, 0, -0.519667, 0, 1, 0, 0.519667, 0, -0.854369, 2.95, 0.1, -14.95)
+shape = SubResource("BoxShape3D_16")
+
+[node name="Transom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 14.6)
+mesh = SubResource("BoxMesh_17")
+
+[node name="TransomCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 14.6)
+shape = SubResource("BoxShape3D_18")
+
+[node name="Keel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -1)
+mesh = SubResource("BoxMesh_19")
+
+[node name="Rudder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8, 15.5)
+mesh = SubResource("BoxMesh_20")
+
+[node name="MainDeckFore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -5.55)
+mesh = SubResource("BoxMesh_21")
+
+[node name="MainDeckForeCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -5.55)
+shape = SubResource("BoxShape3D_22")
+
+[node name="MainDeckAft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 4.4)
+mesh = SubResource("BoxMesh_23")
+
+[node name="MainDeckAftCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 4.4)
+shape = SubResource("BoxShape3D_24")
+
+[node name="MainDeckPort" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.075, 1.44, 0.95)
+mesh = SubResource("BoxMesh_25")
+
+[node name="MainDeckPortCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.075, 1.44, 0.95)
+shape = SubResource("BoxShape3D_26")
+
+[node name="MainDeckStarboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.575, 1.44, 0.95)
+mesh = SubResource("BoxMesh_27")
+
+[node name="MainDeckStarboardCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.575, 1.44, 0.95)
+shape = SubResource("BoxShape3D_28")
+
+[node name="BowDeck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6.12323e-17, 1, 0, -1, 6.12323e-17, 0, 1.44, -14.95)
+mesh = SubResource("PrismMesh_29")
+
+[node name="BowDeckCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_30")
+
+[node name="HatchCoamingPort" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.46, 1.7, 1.01)
+mesh = SubResource("BoxMesh_31")
+
+[node name="HatchCoamingPortCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.46, 1.7, 1.01)
+shape = SubResource("BoxShape3D_32")
+
+[node name="HatchCoamingStarboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.54, 1.7, 1.01)
+mesh = SubResource("BoxMesh_33")
+
+[node name="HatchCoamingStarboardCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.54, 1.7, 1.01)
+shape = SubResource("BoxShape3D_34")
+
+[node name="HatchCoamingAft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.7, 2.96)
+mesh = SubResource("BoxMesh_35")
+
+[node name="HatchCoamingAftCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.7, 2.96)
+shape = SubResource("BoxShape3D_36")
+
+[node name="CabinStairs" type="Node3D" parent="."]
+
+[node name="Step1" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.225, -0.822727)
+mesh = SubResource("BoxMesh_37")
+
+[node name="Step2" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.375, -0.468182)
+mesh = SubResource("BoxMesh_38")
+
+[node name="Step3" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.525, -0.113636)
+mesh = SubResource("BoxMesh_39")
+
+[node name="Step4" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.675, 0.240909)
+mesh = SubResource("BoxMesh_40")
+
+[node name="Step5" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.825, 0.595455)
+mesh = SubResource("BoxMesh_41")
+
+[node name="Step6" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.975, 0.95)
+mesh = SubResource("BoxMesh_42")
+
+[node name="Step7" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1.125, 1.30455)
+mesh = SubResource("BoxMesh_43")
+
+[node name="Step8" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1.275, 1.65909)
+mesh = SubResource("BoxMesh_44")
+
+[node name="Step9" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1.425, 2.01364)
+mesh = SubResource("BoxMesh_45")
+
+[node name="Step10" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1.575, 2.36818)
+mesh = SubResource("BoxMesh_46")
+
+[node name="Step11" type="MeshInstance3D" parent="CabinStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -1.725, 2.72273)
+mesh = SubResource("BoxMesh_47")
+
+[node name="CabinStairsCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 0.763386, -0.645942, 0, 0.645942, 0.763386, -3.5, -0.195803, 0.911243)
+shape = SubResource("BoxShape3D_48")
+
+[node name="HelmDeck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 10.175)
+mesh = SubResource("BoxMesh_49")
+
+[node name="HelmDeckCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84, 10.175)
+shape = SubResource("BoxShape3D_50")
+
+[node name="HelmDeckRiserPort" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.075, 2.2, 5.85)
+mesh = SubResource("BoxMesh_51")
+
+[node name="HelmDeckRiserPortCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.075, 2.2, 5.85)
+shape = SubResource("BoxShape3D_52")
+
+[node name="HelmDeckRiserCentre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 5.85)
+mesh = SubResource("BoxMesh_53")
+
+[node name="HelmDeckRiserCentreCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 5.85)
+shape = SubResource("BoxShape3D_54")
+
+[node name="HelmDeckRiserStarboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.075, 2.2, 5.85)
+mesh = SubResource("BoxMesh_55")
+
+[node name="HelmDeckRiserStarboardCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.075, 2.2, 5.85)
+shape = SubResource("BoxShape3D_56")
+
+[node name="PortHelmStairs" type="Node3D" parent="."]
+
+[node name="Step1" type="MeshInstance3D" parent="PortHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.57, 4.19)
+mesh = SubResource("BoxMesh_57")
+
+[node name="Step2" type="MeshInstance3D" parent="PortHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.71, 4.57)
+mesh = SubResource("BoxMesh_58")
+
+[node name="Step3" type="MeshInstance3D" parent="PortHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.85, 4.95)
+mesh = SubResource("BoxMesh_59")
+
+[node name="Step4" type="MeshInstance3D" parent="PortHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.99, 5.33)
+mesh = SubResource("BoxMesh_60")
+
+[node name="Step5" type="MeshInstance3D" parent="PortHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.13, 5.71)
+mesh = SubResource("BoxMesh_61")
+
+[node name="PortHelmStairsCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.805056, 0.593199, 0, -0.593199, 0.805056, -3.5, 2.1517, 4.98559)
+shape = SubResource("BoxShape3D_62")
+
+[node name="StarboardHelmStairs" type="Node3D" parent="."]
+
+[node name="Step1" type="MeshInstance3D" parent="StarboardHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.57, 4.19)
+mesh = SubResource("BoxMesh_63")
+
+[node name="Step2" type="MeshInstance3D" parent="StarboardHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.71, 4.57)
+mesh = SubResource("BoxMesh_64")
+
+[node name="Step3" type="MeshInstance3D" parent="StarboardHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.85, 4.95)
+mesh = SubResource("BoxMesh_65")
+
+[node name="Step4" type="MeshInstance3D" parent="StarboardHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.99, 5.33)
+mesh = SubResource("BoxMesh_66")
+
+[node name="Step5" type="MeshInstance3D" parent="StarboardHelmStairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.13, 5.71)
+mesh = SubResource("BoxMesh_67")
+
+[node name="StarboardHelmStairsCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.805056, 0.593199, 0, -0.593199, 0.805056, 3.5, 2.1517, 4.98559)
+shape = SubResource("BoxShape3D_68")
+
+[node name="Mast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, -5.1)
+mesh = SubResource("CylinderMesh_69")
+
+[node name="MastCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, -5.1)
+shape = SubResource("CylinderShape3D_70")
+
+[node name="MastStep" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, -5.1)
+mesh = SubResource("BoxMesh_71")
+
+[node name="MastCollar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, -5.1)
+mesh = SubResource("BoxMesh_72")
+
+[node name="Spreader" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.5, -5.1)
+mesh = SubResource("BoxMesh_73")
+
+[node name="Forestay" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, -0.466458, -25.6, 0, 0.884543, -13.5, 0, 0, 14.4, -11.85)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="PortBackstay" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, -5.75, 0.982488, 0.63986, -23.3, -0.143191, 0.768492, 19.4, 0.119224, -2.875, 15.55, 4.6)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="StarboardBackstay" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, 5.75, 0.982488, 0.63986, -23.3, 0.143191, 0.768492, 19.4, -0.119224, 2.875, 15.55, 4.6)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="PortShroud" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, -2.6, 0.987203, 0.155324, -15.9, -0.157535, 0.987864, 2.5, 0.0247696, -4.6, 10.55, -3.85)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="StarboardShroud" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, 2.6, 0.987203, 0.155324, -15.9, 0.157535, 0.987864, 2.5, -0.0247696, 4.6, 10.55, -3.85)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="PortUpper" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, -3.3, 0.913302, 0, -7.4, -0.407283, 1, 0, 0, -1.65, 22.2, -5.1)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="StarboardUpper" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, 3.3, 0.913302, 0, -7.4, 0.407283, 1, 0, 0, 1.65, 22.2, -5.1)
+mesh = SubResource("CylinderMesh_74")
+cast_shadow = 0
+
+[node name="Sail" type="Node3D" parent="." node_paths=PackedStringArray("boat", "boom_pivot", "jib_pivot", "hoist_nodes", "wind_vane")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+script = ExtResource("2_r")
+sail_accel = 32.0
+boat = NodePath("..")
+boom_pivot = NodePath("Boom")
+jib_pivot = NodePath("Jib")
+hoist_nodes = [NodePath("Boom/MainHoist"), NodePath("Jib/JibHoist")]
+wind_vane = NodePath("../FlagPole/WindVane")
+
+[node name="Boom" type="Node3D" parent="Sail"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+
+[node name="BoomSpar" type="MeshInstance3D" parent="Sail/Boom"]
+transform = Transform3D(1, 0, 0, 0, 6.12323e-17, -1, 0, 1, 6.12323e-17, 0, 0, 6.75)
+mesh = SubResource("CylinderMesh_75")
+
+[node name="MainHoist" type="Node3D" parent="Sail/Boom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Mainsail" type="MeshInstance3D" parent="Sail/Boom/MainHoist"]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 0, 9.75, 6.85)
+mesh = SubResource("PrismMesh_76")
+
+[node name="Jib" type="Node3D" parent="Sail"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="JibHoist" type="Node3D" parent="Sail/Jib"]
+
+[node name="Jibsail" type="MeshInstance3D" parent="Sail/Jib/JibHoist"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 0, 10.75, -5.9)
+mesh = SubResource("PrismMesh_77")
+
+[node name="FlagPole" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 13.6)
+
+[node name="Pole" type="MeshInstance3D" parent="FlagPole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("CylinderMesh_78")
+
+[node name="WindVane" type="Node3D" parent="FlagPole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="Flag" type="MeshInstance3D" parent="FlagPole/WindVane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+mesh = SubResource("BoxMesh_79")
+
+[node name="Helm" parent="." node_paths=PackedStringArray("boat") instance=ExtResource("9_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 11.9)
+boat = NodePath("..")
+turn_strength = 50.0
+camera_offset = Vector3(0, 15, 38)
+look_height = 4.0
+look_ahead = 12.0
+
+[node name="SailWinch" parent="." node_paths=PackedStringArray("boat", "sail") instance=ExtResource("10_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, -4.1)
+boat = NodePath("..")
+sail = NodePath("../Sail")
+
+[node name="SailSheet" parent="." node_paths=PackedStringArray("boat", "sail") instance=ExtResource("11_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.5)
+boat = NodePath("..")
+sail = NodePath("../Sail")
+
+[node name="MastTorch" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -4.68)
+
+[node name="CabinTorch1" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -0.2, -7)
+
+[node name="CabinTorch2" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -0.2, -7)
+
+[node name="CabinTorch3" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -0.2, 3)
+
+[node name="CabinTorch4" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, -0.2, 9)
+
+[node name="HelmTorchPort" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 3.9, 10.6)
+
+[node name="HelmTorchStarboard" parent="." instance=ExtResource("12_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 3.9, 10.6)
+
+[node name="StarboardLadder" parent="." instance=ExtResource("13_r")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 6.05, 0, -8)
+rail_y = 2.6
+deck_y = 1.5
+step_in = 0.90
+
+[node name="PortLadder" parent="." instance=ExtResource("13_r")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -6.05, 0, -8)
+rail_y = 2.6
+deck_y = 1.5
+step_in = 0.90
+
+[node name="AnchorWindlass" parent="." node_paths=PackedStringArray("boat", "anchor_node", "chain") instance=ExtResource("14_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -13)
+boat = NodePath("..")
+anchor_node = NodePath("../Anchor")
+chain = NodePath("../AnchorChain")
+drop_depth = 10.0
+yaw_damping = 10.8
+
+[node name="Anchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -20.3)
+
+[node name="Shank" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_80")
+
+[node name="Stock" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_81")
+
+[node name="Ring" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_82")
+
+[node name="ArmL" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, -0.34, -0.76, 0)
+mesh = SubResource("BoxMesh_83")
+
+[node name="FlukeL" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, -0.48, 0)
+mesh = SubResource("BoxMesh_84")
+
+[node name="ArmR" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0, 0, 1, 0.34, -0.76, 0)
+mesh = SubResource("BoxMesh_85")
+
+[node name="FlukeR" type="MeshInstance3D" parent="Anchor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, -0.48, 0)
+mesh = SubResource("BoxMesh_86")
+
+[node name="AnchorChain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -20.3)
+visible = false
+mesh = SubResource("CylinderMesh_87")
+cast_shadow = 0
+
+[node name="WaterMask" type="Node3D" parent="."]
+script = ExtResource("15_r")
+half_width = 6.050
+aft_z = 14.750
+bow_start_z = -10.100
+bow_tip_z = -19.800
+bottom_y = -2.400
+top_y = 3.900
+
+[node name="FloatPoints" type="Node3D" parent="."]
+
+[node name="BowPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.786, 0.32, -16.5)
+
+[node name="BowCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -16.5)
+
+[node name="BowStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.786, 0.32, -16.5)
+
+[node name="ForePort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.222, 0.32, -12)
+
+[node name="ForeCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -12)
+
+[node name="ForeStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.222, 0.32, -12)
+
+[node name="ForeMidPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, -7)
+
+[node name="ForeMidCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -7)
+
+[node name="ForeMidStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.32, -7)
+
+[node name="MidPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, -1.5)
+
+[node name="MidCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -1.5)
+
+[node name="MidStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.32, -1.5)
+
+[node name="AftMidPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, 3.5)
+
+[node name="AftMidCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 3.5)
+
+[node name="AftMidStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.32, 3.5)
+
+[node name="AftPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, 8.5)
+
+[node name="AftCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 8.5)
+
+[node name="AftStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.32, 8.5)
+
+[node name="SternPort" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, 13)
+
+[node name="SternCentre" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 13)
+
+[node name="SternStarboard" type="Marker3D" parent="FloatPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.32, 13)

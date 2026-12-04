@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/torch.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="2_wood"]
+[ext_resource type="Material" path="res://materials/boat_metal.tres" id="3_metal"]
+[ext_resource type="Material" path="res://materials/flame.tres" id="4_flame"]
+
+[sub_resource type="CylinderMesh" id="Handle_mesh"]
+material = ExtResource("2_wood")
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.45
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cup_mesh"]
+material = ExtResource("3_metal")
+top_radius = 0.08
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="Flame_mesh"]
+material = ExtResource("4_flame")
+radius = 0.07
+height = 0.24
+radial_segments = 8
+rings = 4
+
+[node name="Torch" type="Node3D" node_paths=PackedStringArray("light", "flame")]
+script = ExtResource("1_script")
+light = NodePath("Light")
+flame = NodePath("Flame")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("Handle_mesh")
+cast_shadow = 0
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+mesh = SubResource("Cup_mesh")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("Flame_mesh")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+light_color = Color(1, 0.64, 0.32, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0
+omni_attenuation = 1.4

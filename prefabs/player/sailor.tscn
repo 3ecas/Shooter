@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/player/player.tscn" id="1_r"]
+[ext_resource type="Material" path="res://materials/human_skin.tres" id="2_r"]
+[ext_resource type="Material" path="res://materials/human_hair.tres" id="3_r"]
+[ext_resource type="Material" path="res://materials/human_shirt.tres" id="4_r"]
+[ext_resource type="Material" path="res://materials/human_trousers.tres" id="5_r"]
+[ext_resource type="Material" path="res://materials/human_boots.tres" id="6_r"]
+[ext_resource type="Material" path="res://materials/human_eye.tres" id="7_r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.5, 1.78, 0.5)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2"]
+material = ExtResource("4_r")
+radius = 0.16
+height = 0.58
+radial_segments = 12
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("6_r")
+top_radius = 0.165
+bottom_radius = 0.165
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4"]
+material = ExtResource("5_r")
+radius = 0.15
+height = 0.32
+radial_segments = 12
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = ExtResource("2_r")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.14
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = ExtResource("2_r")
+radius = 0.105
+height = 0.25
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = ExtResource("7_r")
+radius = 0.017
+height = 0.034
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+material = ExtResource("3_r")
+radius = 0.11
+height = 0.12
+radial_segments = 12
+rings = 6
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = ExtResource("3_r")
+size = Vector3(0.19, 0.11, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = ExtResource("3_r")
+size = Vector3(0.045, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = ExtResource("2_r")
+size = Vector3(0.03, 0.05, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+material = ExtResource("7_r")
+size = Vector3(0.05, 0.008, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_13"]
+material = ExtResource("2_r")
+radius = 0.022
+height = 0.05
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_14"]
+material = ExtResource("2_r")
+radius = 0.05
+height = 0.34
+radial_segments = 12
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
+material = ExtResource("4_r")
+top_radius = 0.066
+bottom_radius = 0.066
+height = 0.17
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_16"]
+material = ExtResource("2_r")
+radius = 0.043
+height = 0.31
+radial_segments = 12
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_17"]
+material = ExtResource("2_r")
+radius = 0.05
+height = 0.12
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_18"]
+material = ExtResource("5_r")
+radius = 0.078
+height = 0.46
+radial_segments = 12
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_19"]
+material = ExtResource("5_r")
+radius = 0.062
+height = 0.44
+radial_segments = 12
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+material = ExtResource("6_r")
+size = Vector3(0.11, 0.09, 0.27)
+
+[node name="Sailor" instance=ExtResource("1_r")]
+
+[node name="Rig" parent="."]
+roll_pivot_height = 0.95
+
+[node name="Body" parent="Rig"]
+mesh = null
+
+[node name="Torso" type="MeshInstance3D" parent="Rig/Body"]
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0.615, 0)
+mesh = SubResource("CapsuleMesh_2")
+
+[node name="Belt" type="MeshInstance3D" parent="Rig/Body"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0.365, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Hips" type="MeshInstance3D" parent="Rig/Body"]
+transform = Transform3D(1.12, 0, 0, 0, 1, 0, 0, 0, 0.74, 0, 0.275, 0)
+mesh = SubResource("CapsuleMesh_4")
+
+[node name="Neck" type="MeshInstance3D" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.935, 0)
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Head" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.055, 0)
+mesh = SubResource("SphereMesh_6")
+
+[node name="LeftEye" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.02, -0.093)
+mesh = SubResource("SphereMesh_7")
+
+[node name="RightEye" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.02, -0.093)
+mesh = SubResource("SphereMesh_7")
+
+[node name="Hair" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1.06, 0, 0, 0, 1, 0, 0, 0, 1.08, 0, 0.025, 0.012)
+mesh = SubResource("SphereMesh_8")
+
+[node name="HairBack" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.07)
+mesh = SubResource("BoxMesh_9")
+
+[node name="LeftBrow" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.05, -0.095)
+mesh = SubResource("BoxMesh_10")
+
+[node name="RightBrow" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.05, -0.095)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Nose" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, -0.108)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Mouth" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.058, -0.096)
+mesh = SubResource("BoxMesh_12")
+
+[node name="LeftEar" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 0, 0.01)
+mesh = SubResource("SphereMesh_13")
+
+[node name="RightEar" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 0, 0.01)
+mesh = SubResource("SphereMesh_13")
+
+[node name="RightShoulder" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235, 0.825, 0)
+
+[node name="Arm" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_14")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("CylinderMesh_15")
+
+[node name="Forearm" type="MeshInstance3D" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+mesh = SubResource("CapsuleMesh_16")
+
+[node name="Hand" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62, 0)
+mesh = SubResource("SphereMesh_17")
+
+[node name="WebPoint" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 0)
+
+[node name="LeftShoulder" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.235, 0.825, 0)
+
+[node name="Arm" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_14")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("CylinderMesh_15")
+
+[node name="Forearm" type="MeshInstance3D" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+mesh = SubResource("CapsuleMesh_16")
+
+[node name="Hand" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62, 0)
+mesh = SubResource("SphereMesh_17")
+
+[node name="WebPoint" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 0)
+
+[node name="LeftLeg" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.88, 0)
+
+[node name="Leg" parent="Rig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+mesh = SubResource("CapsuleMesh_18")
+
+[node name="Shin" type="MeshInstance3D" parent="Rig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("CapsuleMesh_19")
+
+[node name="Foot" parent="Rig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.835, -0.05)
+mesh = SubResource("BoxMesh_20")
+
+[node name="RightLeg" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.88, 0)
+
+[node name="Leg" parent="Rig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+mesh = SubResource("CapsuleMesh_18")
+
+[node name="Shin" type="MeshInstance3D" parent="Rig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("CapsuleMesh_19")
+
+[node name="Foot" parent="Rig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.835, -0.05)
+mesh = SubResource("BoxMesh_20")
+
+[node name="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Head" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+
+[node name="Swim" parent="."]
+chest_height = 1.25
+crawl_lift = 0.38

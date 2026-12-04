@@ -3,13 +3,22 @@ extends Node3D
 ## Sky, sun, fog, rain and lightning that go from a sunny day to a dark storm
 ## (prefabs/environment/storm_weather.tscn), and drive the ocean's `storm`
 ## so the sea builds up with it.
-## Sunny for `sunny_time` seconds, then turns over `turn_time` seconds.
+## Cycles: calm and sunny for `sunny_time` seconds, then stormy for
+## `storm_time` seconds, again and again. Each change takes `turn_time`
+## seconds (at the end of the calm / the end of the storm).
 
 @export var ocean: Ocean
-@export var sunny_time: float = 8.0
+## Strengthens with the storm; also slants the rain.
+@export var wind: Wind
+@export var sunny_time: float = 60.0
+@export var storm_time: float = 60.0
 @export var turn_time: float = 10.0
 ## Rain falls from this far above the camera.
 @export var rain_height: float = 15.0
+## How much of the rain shows at full storm (0..1).
+@export_range(0.0, 1.0) var rain_amount: float = 0.55
+## How far the wind slants the rain (per m/s of wind).
+@export var rain_slant: float = 0.025
 
 @export_group("Sunny")
 @export var sunny_sky_top: Color = Color(0.22, 0.45, 0.85)
@@ -44,6 +53,7 @@ var time: float = 0.0
 var storm: float = 0.0
 
 var _sky: ProceduralSkyMaterial
+var _rain_material: ParticleProcessMaterial
 var _flash: float = 0.0
 var _flash_t: float = -1.0
 var _next_strike: float = 0.0
@@ -51,15 +61,23 @@ var _next_strike: float = 0.0
 
 func _ready() -> void:
 	_sky = environment.sky.sky_material as ProceduralSkyMaterial
+	_rain_material = rain.process_material as ParticleProcessMaterial
 	_next_strike = randf_range(lightning_interval_min, lightning_interval_max)
 	_apply()
 
 
 func _physics_process(delta: float) -> void:
 	time += delta
-	storm = smoothstep(sunny_time, sunny_time + maxf(turn_time, 0.001), time)
+	var turn := clampf(turn_time, 0.001, minf(sunny_time, storm_time))
+	var phase := fmod(time, sunny_time + storm_time)
+	if phase < sunny_time:
+		storm = smoothstep(sunny_time - turn, sunny_time, phase)
+	else:
+		storm = 1.0 - smoothstep(sunny_time + storm_time - turn, sunny_time + storm_time, phase)
 	if ocean:
 		ocean.storm = storm
+	if wind:
+		wind.storm = storm
 
 
 func _process(delta: float) -> void:
@@ -70,12 +88,19 @@ func _process(delta: float) -> void:
 	_apply()
 
 
+## In the calm part of the cycle (the storm may already be building).
 func is_sunny() -> bool:
-	return time < sunny_time
+	return _phase() < sunny_time
 
 
-func storm_in() -> float:
-	return sunny_time - time
+## Seconds until the weather turns: to storm while sunny, to calm while stormy.
+func next_change_in() -> float:
+	var p := _phase()
+	return sunny_time - p if p < sunny_time else sunny_time + storm_time - p
+
+
+func _phase() -> float:
+	return fmod(time, sunny_time + storm_time)
 
 
 func _apply() -> void:
@@ -95,7 +120,10 @@ func _apply() -> void:
 	environment.fog_light_color = sunny_sky_horizon.lerp(storm_fog_color, s)
 	flash_light.light_energy = _flash * flash_energy
 	rain.emitting = s > 0.05
-	rain.amount_ratio = clampf((s - 0.05) / 0.6, 0.0, 1.0)
+	rain.amount_ratio = clampf((s - 0.05) / 0.6, 0.0, 1.0) * rain_amount
+	if wind and _rain_material:
+		var w := wind.velocity()
+		_rain_material.direction = Vector3(w.x * rain_slant, -1.0, w.z * rain_slant).normalized()
 
 
 ## A strike is two quick flashes and a fade.

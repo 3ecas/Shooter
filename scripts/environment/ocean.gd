@@ -66,6 +66,10 @@ const MAX_SWELLS := 4
 var wave_time: float = 0.0
 
 var _material: ShaderMaterial
+var _mask_on: bool = false
+var _mask_inv := Transform3D.IDENTITY
+var _mask_shape := Vector4.ZERO
+var _mask_y := Vector2.ZERO
 var _big: Cascade
 var _chop: Cascade
 
@@ -95,6 +99,39 @@ func _physics_process(delta: float) -> void:
 
 
 ## Water surface height (world Y) at a world position.
+## Stop drawing water inside a hull (see WaterMask). `world_to_hull` takes
+## world space to the hull's space; `shape` = (half width, aft end z, z where
+## the bow starts narrowing, bow tip z); `y_range` = (bottom, top).
+func set_water_mask(world_to_hull: Transform3D, shape: Vector4, y_range: Vector2) -> void:
+	_mask_on = true
+	_mask_inv = world_to_hull
+	_mask_shape = shape
+	_mask_y = y_range
+	if _material == null:
+		return
+	_material.set_shader_parameter(&"mask_on", true)
+	_material.set_shader_parameter(&"mask_inv", Projection(world_to_hull))
+	_material.set_shader_parameter(&"mask_shape", shape)
+	_material.set_shader_parameter(&"mask_y", y_range)
+
+
+func clear_water_mask() -> void:
+	_mask_on = false
+	if _material:
+		_material.set_shader_parameter(&"mask_on", false)
+
+
+## True inside the masked hull (no water there, e.g. the boat's cabin).
+## Same test as the shader.
+func is_dry(world_pos: Vector3) -> bool:
+	if not _mask_on:
+		return false
+	var l := _mask_inv * world_pos
+	var taper := clampf((l.z - _mask_shape.w) / maxf(_mask_shape.z - _mask_shape.w, 0.001), 0.0, 1.0)
+	return l.y > _mask_y.x and l.y < _mask_y.y and l.z < _mask_shape.y and l.z > _mask_shape.w \
+		and absf(l.x) < _mask_shape.x * taper
+
+
 func height_at(world_pos: Vector3) -> float:
 	return global_position.y + _sample(world_pos).x
 

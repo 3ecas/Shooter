@@ -11,10 +11,29 @@
 [ext_resource type="Script" uid="uid://fndq83lfnh86" path="res://scripts/player/grapple.gd" id="9_grapple"]
 [ext_resource type="Material" path="res://materials/web.tres" id="10_web"]
 [ext_resource type="PackedScene" path="res://prefabs/effects/ink_splat.tscn" id="11_splat"]
+[ext_resource type="Script" path="res://scripts/player/swing_arms.gd" id="12_arms"]
+[ext_resource type="Script" path="res://scripts/player/swim.gd" id="14_swim"]
+[ext_resource type="Material" path="res://materials/player_head.tres" id="13_head"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_body"]
 material = ExtResource("2_mat")
-size = Vector3(0.6, 0.55, 0.6)
+size = Vector3(0.5, 0.55, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = ExtResource("13_head")
+size = Vector3(0.32, 0.32, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eye"]
+material = ExtResource("6_feet")
+size = Vector3(0.09, 0.05, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+material = ExtResource("2_mat")
+size = Vector3(0.12, 0.48, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+material = ExtResource("6_feet")
+size = Vector3(0.13, 0.12, 0.13)
 
 [sub_resource type="BoxMesh" id="BoxMesh_leg"]
 material = ExtResource("5_legs")
@@ -25,7 +44,7 @@ material = ExtResource("6_feet")
 size = Vector3(0.19, 0.07, 0.28)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
-size = Vector3(0.6, 0.9, 0.6)
+size = Vector3(0.6, 1.25, 0.6)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_web"]
 material = ExtResource("10_web")
@@ -35,16 +54,70 @@ height = 1.0
 radial_segments = 6
 rings = 1
 
+[sub_resource type="MultiMesh" id="MultiMesh_web"]
+transform_format = 1
+instance_count = 11
+visible_instance_count = 0
+mesh = SubResource("CylinderMesh_web")
+
 [node name="Player" type="CharacterBody3D" unique_id=758469103 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_script")
 
-[node name="Rig" type="Node3D" parent="." unique_id=2034483146]
+[node name="Rig" type="Node3D" parent="." unique_id=2034483146 node_paths=PackedStringArray("grapple", "swim", "right_shoulder", "left_shoulder", "left_leg", "right_leg")]
+process_priority = 10
+script = ExtResource("12_arms")
+grapple = NodePath("../Grapple")
+swim = NodePath("../Swim")
+right_shoulder = NodePath("Body/RightShoulder")
+left_shoulder = NodePath("Body/LeftShoulder")
+left_leg = NodePath("LeftLeg")
+right_leg = NodePath("RightLeg")
 
 [node name="Body" type="MeshInstance3D" parent="Rig" unique_id=389067674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
 mesh = SubResource("BoxMesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+mesh = SubResource("BoxMesh_head")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03, -0.165)
+mesh = SubResource("BoxMesh_eye")
+
+[node name="RightEye" type="MeshInstance3D" parent="Rig/Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03, -0.165)
+mesh = SubResource("BoxMesh_eye")
+
+[node name="RightShoulder" type="Node3D" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.22, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Hand" type="MeshInstance3D" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, 0)
+mesh = SubResource("BoxMesh_hand")
+
+[node name="WebPoint" type="Marker3D" parent="Rig/Body/RightShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54, 0)
+
+[node name="LeftShoulder" type="Node3D" parent="Rig/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.22, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Hand" type="MeshInstance3D" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, 0)
+mesh = SubResource("BoxMesh_hand")
+
+[node name="WebPoint" type="Marker3D" parent="Rig/Body/LeftShoulder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54, 0)
 
 [node name="LeftLeg" type="Node3D" parent="Rig" unique_id=1086691050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.36, 0)
@@ -69,7 +142,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, -0.04)
 mesh = SubResource("BoxMesh_foot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=542073146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
 shape = SubResource("BoxShape3D_1")
 
 [node name="Head" type="Node3D" parent="." unique_id=367342497]
@@ -93,18 +166,43 @@ libraries/ = ExtResource("7_anims")
 autoplay = &"idle"
 script = ExtResource("8_animator")
 
-[node name="Grapple" type="Node3D" parent="." unique_id=939747018]
+[node name="Grapple" type="Node3D" parent="." unique_id=939747018 node_paths=PackedStringArray("rope_origin", "rope_origin_left")]
+process_priority = 20
 script = ExtResource("9_grapple")
 web_splat = ExtResource("11_splat")
+rope_origin = NodePath("../Rig/Body/RightShoulder/WebPoint")
+rope_origin_left = NodePath("../Rig/Body/LeftShoulder/WebPoint")
 
-[node name="Rope" type="MeshInstance3D" parent="Grapple" unique_id=1930001491]
+[node name="Rope" type="MultiMeshInstance3D" parent="Grapple" unique_id=1930001491]
 top_level = true
 cast_shadow = 0
-mesh = SubResource("CylinderMesh_web")
+multimesh = SubResource("MultiMesh_web")
 
 [node name="Health" type="Node" parent="." unique_id=922858297]
 script = ExtResource("4_health")
 
+[node name="Swim" type="Node" parent="." node_paths=PackedStringArray("player", "underwater_tint")]
+script = ExtResource("14_swim")
+player = NodePath("..")
+underwater_tint = NodePath("../UnderwaterTint/Tint")
+chest_height = 0.85
+crawl_lift = 0.26
+
+[node name="UnderwaterTint" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Tint" type="ColorRect" parent="UnderwaterTint"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.22, 0.28, 0.55)
+
 [connection signal="detached" from="Grapple" to="." method="_on_grapple_detached"]
+[connection signal="launched" from="Grapple" to="Rig" method="on_jump"]
+[connection signal="jumped" from="." to="Rig" method="on_jump"]
 [connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
 [connection signal="died" from="Health" to="." method="_on_health_died"]

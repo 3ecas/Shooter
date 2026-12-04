@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/boat_anchor.gd" id="1_r"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="2_r"]
+[ext_resource type="Material" path="res://materials/boat_metal.tres" id="3_r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = ExtResource("2_r")
+size = Vector3(0.1, 0.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("2_r")
+size = Vector3(0.1, 0.6, 0.3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("3_r")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.54
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(1.6, 2, 1.6)
+
+[node name="AnchorWindlass" type="Node3D"]
+script = ExtResource("1_r")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.3, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.3, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Drum" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="InteractZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "E - drop anchor"
+font_size = 56
+outline_size = 14
+
+[connection signal="body_entered" from="InteractZone" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="InteractZone" to="." method="_on_body_exited"]

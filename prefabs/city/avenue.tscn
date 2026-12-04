@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/asphalt.tres" id="1_asphalt"]
+[ext_resource type="Material" path="res://materials/road_line.tres" id="2_line"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+material = ExtResource("1_asphalt")
+size = Vector3(16, 0.04, 352)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dash"]
+material = ExtResource("2_line")
+size = Vector3(0.25, 0.02, 3.5)
+
+[node name="Avenue" type="Node3D"]
+
+[node name="Road" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_road")
+
+[node name="Dash0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -172)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -164)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -156)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -148)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -140)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -132)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -124)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -116)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -108)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -100)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -92)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -84)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -76)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -68)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -60)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -52)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -44)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -36)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -28)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -20)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -12)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -4)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 4)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 12)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash24" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 20)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash25" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 28)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash26" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 36)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash27" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 44)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash28" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 52)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash29" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 60)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash30" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 68)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash31" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 76)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash32" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 84)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash33" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 92)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash34" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 100)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash35" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 108)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 116)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash37" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 124)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash38" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 132)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash39" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 140)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash40" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 148)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash41" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 156)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash42" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 164)
+mesh = SubResource("BoxMesh_dash")
+
+[node name="Dash43" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 172)
+mesh = SubResource("BoxMesh_dash")

@@ -21,6 +21,10 @@ extends RigidBody3D
 @export var heave_drag: float = 7.0
 ## Sideways push down the wave slope, so waves shove the body around.
 @export var wave_push: float = 0.6
+## Extra water resistance across the body's sideways (X) axis while it's
+## in the water, per kg: a keel. Lets a sail drive a boat forward instead of
+## pushing it sideways. 0 = none (a raft).
+@export var keel_drag: float = 0.0
 
 @onready var _points: Array[Node] = $FloatPoints.get_children()
 
@@ -37,12 +41,14 @@ func _physics_process(_delta: float) -> void:
 		return
 	var n := float(_points.size())
 	var stiffness := mass * _gravity * gravity_scale / (n * float_depth)
+	var wet_points := 0
 	for node in _points:
 		var point := (node as Node3D).global_position
 		var water := ocean.height_at(point)
 		var depth := water - point.y
 		if depth <= 0.0:
 			continue
+		wet_points += 1
 		var offset := point - global_position
 		var force := Vector3.UP * stiffness * minf(depth, max_depth)
 		var point_velocity := linear_velocity + angular_velocity.cross(offset)
@@ -56,3 +62,10 @@ func _physics_process(_delta: float) -> void:
 			var dz := ocean.height_at(point + Vector3(0, 0, 0.5)) - ocean.height_at(point - Vector3(0, 0, 0.5))
 			force += -Vector3(dx, 0.0, dz) * wave_push * mass * _gravity / n * wet
 		apply_force(force, offset)
+	if keel_drag > 0.0 and wet_points > 0:
+		var side := global_basis.x
+		side.y = 0.0
+		if side.length_squared() > 0.0001:
+			side = side.normalized()
+			var slide := linear_velocity.dot(side)
+			apply_central_force(-side * slide * keel_drag * mass * wet_points / n)
